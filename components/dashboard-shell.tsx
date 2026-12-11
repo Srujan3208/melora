@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
-  ArrowUpRight, Bell, CalendarDays, Check, CheckCircle2, ChevronDown,
-  ChevronRight, Circle, Clock3, Command, FileText, Flag, FolderOpen,
+  ArrowUpRight, CalendarDays, Check, CheckCircle2, ChevronDown,
+  ChevronRight, Circle, Clock3, FileText, Flag, FolderOpen,
   LayoutDashboard, ListTodo, Menu, Mic, MoreHorizontal, Plus, Search,
   Send, Settings2, Sparkles, Target, X, Zap,
 } from "lucide-react";
