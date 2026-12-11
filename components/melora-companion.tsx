@@ -1,5 +1,5 @@
 export function MeloraCompanion() {
- return <svg className="melora-robot" viewBox="0 0 460 410" role="img" aria-label="MELORA's friendly pearl-white robot with a glossy dark face and neon-lime eyes">
+ return <svg className="melora-robot" viewBox="0 0 460 470" role="img" aria-label="MELORA's friendly pearl-white robot with a glossy dark face and neon-lime eyes">
  <defs>
   <linearGradient id="bot-shell" x1="0" y1="0" x2=".9" y2="1"><stop stopColor="#FFFFFF"/><stop offset=".28" stopColor="#F7F8F1"/><stop offset=".62" stopColor="#DDE1D5"/><stop offset="1" stopColor="#AAB3A5"/></linearGradient>
   <linearGradient id="bot-side" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFFFFF"/><stop offset=".55" stopColor="#D3D9CC"/><stop offset="1" stopColor="#929D8D"/></linearGradient>
@@ -10,9 +10,14 @@ export function MeloraCompanion() {
   <filter id="bot-shadow" x="-35%" y="-35%" width="170%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="13"/><feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <filter id="bot-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  </defs>
- <ellipse cx="228" cy="377" rx="142" ry="20" fill="#879C28" opacity=".14"/><ellipse cx="228" cy="366" rx="150" ry="35" fill="url(#bot-aura)"/>
+ <ellipse cx="228" cy="438" rx="150" ry="20" fill="#879C28" opacity=".16"/><ellipse cx="228" cy="426" rx="158" ry="38" fill="url(#bot-aura)"/>
  <g filter="url(#bot-shadow)">
   <path d="M144 270c-39-5-64 15-68 45-3 21 11 35 29 32 17-3 28-21 39-38l22-16M311 270c39-5 64 15 68 45 3 21-11 35-29 32-17-3-28-21-39-38l-22-16" fill="url(#bot-side)" stroke="#AEB8A9" strokeWidth="3"/>
+  <path d="M174 344c-9 14-16 34-16 53v27c0 12 9 21 21 21h31c13 0 22-9 22-21v-44c0-18-10-32-25-39z" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="4"/>
+  <path d="M238 380c0-18 10-32 25-39l33 3c9 14 16 34 16 53v27c0 12-9 21-21 21h-31c-13 0-22-9-22-21z" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="4"/>
+  <path d="M177 424h47l-3 20c-2 11-10 18-22 18h-28c-12 0-20-8-18-20zM252 424h47l24 18c2 12-6 20-18 20h-28c-12 0-20-7-22-18z" fill="url(#bot-side)" stroke="#AAB4A6" strokeWidth="4"/>
+  <path d="M166 451h56l-4 9c-3 7-10 10-19 10h-30c-10 0-16-6-16-14zM252 451h69c0 8-6 14-16 14h-30c-9 0-16-3-19-10z" fill="url(#bot-gold)" stroke="#9A7513" strokeWidth="2"/>
+  <path d="M184 396v18M276 396v18" stroke="#C8FF00" strokeWidth="8" strokeLinecap="round" filter="url(#bot-glow)"/>
   <path d="M155 262c-16 25-21 55-13 83 5 17 20 26 39 26h94c19 0 34-9 39-26 8-28 3-58-13-83z" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="3"/>
   <path d="M169 280c24-16 99-17 126 0" fill="none" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" opacity=".82"/>
   <path d="M184 320c0-13 11-23 24-23h40c13 0 24 10 24 23v24h-88z" fill="#202A21" stroke="#C7CEC0" strokeWidth="4"/><path d="M207 329h42" stroke="url(#bot-lime)" strokeWidth="5" strokeLinecap="round"/><path d="M214 340h28" stroke="#D4AF37" strokeWidth="3" strokeLinecap="round"/>
