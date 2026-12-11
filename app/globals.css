@@ -104,3 +104,101 @@
   .feature-panel { grid-template-columns:1fr; }
   .feature-robot { min-height:150px; }
 }
+
+
+/* Dark theme refinement: stronger hierarchy, readable surfaces and consistent controls. */
+.theme-dark{
+ --ink:#F5F3EF;--muted:#C4C5B9;--muted-2:#9FA194;
+ --line:#3C4035;--line-strong:#55594A;
+ --surface:#20231D;--surface-2:#272B23;--surface-lime:#30391B;
+ --shadow:0 10px 28px rgba(0,0,0,.22),0 2px 7px rgba(0,0,0,.16);
+ --shadow-lg:0 22px 55px rgba(0,0,0,.34);
+ background:#141712;color:var(--ink);
+}
+.theme-dark .app-frame,.theme-dark body{background:#141712;color:var(--ink)}
+.theme-dark .sidebar,.theme-dark .topbar,.theme-dark .workspace-switch,
+.theme-dark .panel-card,.theme-dark .stat-card,.theme-dark .note-card,
+.theme-dark .goal-card,.theme-dark .habit-card,.theme-dark .automation-template,
+.theme-dark .integration-card,.theme-dark .task-modal,.theme-dark .notification-pop,
+.theme-dark .search-results,.theme-dark .feature-panel{
+ background:#20241D!important;border-color:#3B4133!important;color:#F5F3EF!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.2);
+}
+.theme-dark .sidebar{background:#191D17!important}
+.theme-dark .main-panel,.theme-dark .content-wrap{background:#141712!important}
+.theme-dark .nav-link,.theme-dark .welcome-subtitle,.theme-dark .subpage-heading p,
+.theme-dark .feature-panel p,.theme-dark .note-card p,.theme-dark .goal-card p,
+.theme-dark .habit-card p,.theme-dark .automation-template p,.theme-dark .integration-card p,
+.theme-dark .task-main>strong,.theme-dark .task-meta,.theme-dark .stat-card>span,
+.theme-dark .workspace-disclaimer,.theme-dark .date-weather,.theme-dark .empty-state,
+.theme-dark .panel-card p,.theme-dark .panel-card small,.theme-dark .panel-card label{
+ color:#C9CCBF!important;
+}
+.theme-dark h1,.theme-dark h2,.theme-dark h3,.theme-dark h4,
+.theme-dark .panel-heading h3,.theme-dark .task-main,.theme-dark .integration-card strong{
+ color:#F8F7F1!important;
+}
+.theme-dark .hero-grid,.theme-dark .hero-art{
+ background:linear-gradient(115deg,#20251D 0%,#28291F 55%,#1B2118 100%)!important;
+ border-color:#464B37!important;
+}
+.theme-dark .hero-copy>p,.theme-dark .hero-copy .eyebrow{color:#D0D2C7!important}
+.theme-dark .assistant-composer,.theme-dark .quick-tile,.theme-dark .date-pill,
+.theme-dark .secondary-button,.theme-dark .icon-button,.theme-dark .profile-trigger,
+.theme-dark .list-search,.theme-dark .task-modal input,.theme-dark .task-modal textarea,
+.theme-dark .task-modal select,.theme-dark input,.theme-dark textarea,.theme-dark select{
+ background:#292E25!important;border-color:#4A5040!important;color:#F5F3EF!important;
+}
+.theme-dark input::placeholder,.theme-dark textarea::placeholder{color:#A9AD9F!important;opacity:1}
+.theme-dark .week-strip{background:#20251B!important;border-color:#424A32!important}
+.theme-dark .week-metric{border-color:#454A3B!important}
+.theme-dark .habit-empty,.theme-dark .empty-state{
+ background:#20241D!important;border-color:#4A5040!important;color:#C9CCBF!important;
+}
+.theme-dark .quick-tile svg,.theme-dark .panel-heading svg,.theme-dark .integration-card svg{color:#D4AF37}
+.theme-dark .primary-button{color:#171A10!important;box-shadow:0 5px 18px rgba(200,255,0,.18)}
+.theme-dark .nav-link.active{background:#C8FF00!important;color:#171A10!important}
+.theme-dark .notification-pop{backdrop-filter:blur(18px);z-index:60}
+.theme-dark .notification-pop p,.theme-dark .notification-pop span{color:#D6D8CC!important}
+.theme-dark .sidebar-scrim,.theme-dark .mobile-scrim{background:rgba(0,0,0,.66)!important}
+.theme-dark .brand-word,.theme-dark .brand-period{color:#F5F3EF}
+.theme-dark .brand-word small{color:#BFC3B5}
+.theme-dark .hero-brand-copy strong,.theme-dark .hero-brand-copy>span{color:#F5F3EF}
+.theme-dark .hero-brand-copy small{color:#D4AF37}
+.theme-dark .robot-platform{filter:brightness(.82) saturate(1.2)}
+.theme-dark .integration-card .status-pill,.theme-dark .automation-template .status-pill{
+ background:#343B25!important;color:#D9F67A!important;border-color:#59633A!important;
+}
+.theme-dark .divider,.theme-dark hr{border-color:#3B4133!important}
+.theme-dark .toast,.theme-dark [role="dialog"]{background:#20241D;color:#F5F3EF;border-color:#424A38}
+.theme-dark .muted,.theme-dark .text-muted{color:#C4C5B9!important}
+
+/* Shared page system: sub-pages feel like one deliberate product, not unrelated widgets. */
+.subpage-heading{margin:10px 0 24px;align-items:flex-end}
+.subpage-heading h1{font-size:clamp(26px,3vw,34px);letter-spacing:-1.1px;line-height:1.12}
+.subpage-heading p{font-size:13px;line-height:1.65;max-width:650px;margin-top:8px}
+.integration-grid,.automation-grid,.notes-grid,.goals-list,.analytics-grid{gap:16px}
+.integration-card,.automation-template,.note-card,.goal-card,.habit-card{
+ border-radius:18px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.integration-card:hover,.automation-template:hover,.note-card:hover,.goal-card:hover,.habit-card:hover{
+ transform:translateY(-2px);border-color:#C8FF00;box-shadow:var(--shadow-lg);
+}
+.integration-card{padding:20px;min-height:170px}
+.integration-card p,.automation-template p,.note-card p,.goal-card p{font-size:12px;line-height:1.65}
+.panel-card{border-radius:20px}
+.panel-heading{margin-bottom:16px}
+.panel-heading h3{letter-spacing:-.35px}
+.primary-button,.secondary-button,.icon-button,.quick-tile{transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease}
+.primary-button:hover,.secondary-button:hover,.quick-tile:hover{transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+ outline:3px solid rgba(200,255,0,.72);outline-offset:3px;
+}
+@media(max-width:720px){
+ .subpage-heading{margin:6px 0 18px}
+ .integration-grid,.automation-grid,.notes-grid,.goals-list,.analytics-grid{grid-template-columns:1fr;gap:12px}
+ .integration-card{min-height:unset;padding:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
