@@ -88,7 +88,11 @@ export function DashboardShell() {
     setStore((current) => ({ ...current, tasks: current.tasks.map((task) => task.id === id ? { ...task, done: !task.done } : task) }));
   }
 
-  function updateGoalProgress(id: string, delta: number) {\n    setStore((current) => ({ ...current, goals: current.goals.map((goal) => goal.id === id ? { ...goal, progress: Math.max(0, Math.min(100, goal.progress + delta)) } : goal) }));\n  }\n\n  function removeTask(id: string) {
+  function updateGoalProgress(id: string, delta: number) {
+    setStore((current) => ({ ...current, goals: current.goals.map((goal) => goal.id === id ? { ...goal, progress: Math.max(0, Math.min(100, goal.progress + delta)) } : goal) }));
+  }
+
+  function removeTask(id: string) {
     setStore((current) => ({ ...current, tasks: current.tasks.filter((task) => task.id !== id) }));
     setToast("Task removed");
   }
