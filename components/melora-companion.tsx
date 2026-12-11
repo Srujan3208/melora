@@ -1,48 +1,34 @@
 export function MeloraCompanion() {
- return <svg className="melora-robot" viewBox="0 0 420 360" role="img" aria-label="Friendly pearl-white MELORA robot companion with neon lime eyes and royal gold details">
-  <defs>
-   <linearGradient id="m-shell" x1="0" y1="0" x2=".85" y2="1"><stop stopColor="#fff"/><stop offset=".34" stopColor="#f8f7f1"/><stop offset=".7" stopColor="#d8d9d1"/><stop offset="1" stopColor="#aeb3a7"/></linearGradient>
-   <linearGradient id="m-shell-side" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fdfcf8"/><stop offset=".55" stopColor="#c6cbc0"/><stop offset="1" stopColor="#969f91"/></linearGradient>
-   <linearGradient id="m-face" x1="0" y1="0" x2=".2" y2="1"><stop stopColor="#303a32"/><stop offset=".48" stopColor="#111811"/><stop offset="1" stopColor="#050805"/></linearGradient>
-   <linearGradient id="m-lime" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#efffa1"/><stop offset=".42" stopColor="#c8ff00"/><stop offset="1" stopColor="#8db800"/></linearGradient>
-   <linearGradient id="m-gold" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff2a6"/><stop offset=".45" stopColor="#d4af37"/><stop offset="1" stopColor="#9c7610"/></linearGradient>
-   <radialGradient id="m-glow"><stop stopColor="#d8ff38" stopOpacity=".45"/><stop offset="1" stopColor="#d8ff38" stopOpacity="0"/></radialGradient>
-   <filter id="m-shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="13"/><feOffset dy="13"/><feComponentTransfer><feFuncA type="linear" slope=".19"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-   <filter id="m-eye-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <ellipse cx="211" cy="329" rx="126" ry="19" fill="#7e8d40" opacity=".16"/>
-  <ellipse cx="210" cy="322" rx="112" ry="13" fill="url(#m-glow)"/>
-  <g filter="url(#m-shadow)">
-   <path d="M139 222c-31-8-60 3-73 27-10 18-5 37 10 43 16 7 30-4 42-19l34-30" fill="url(#m-shell-side)" stroke="#aeb5a8" strokeWidth="3"/>
-   <path d="M265 223c29-12 58-4 74 18 12 17 10 36-4 45-15 10-31 1-45-12l-38-26" fill="url(#m-shell)" stroke="#b7bcb0" strokeWidth="3"/>
-   <path d="M145 208c-15 24-22 53-18 84 2 17 15 28 33 28h102c18 0 31-11 33-28 4-31-3-60-18-84z" fill="url(#m-shell)" stroke="#aeb5a8" strokeWidth="3"/>
-   <path d="M152 229c16-13 91-16 126 0" fill="none" stroke="#fff" strokeWidth="5" opacity=".8" strokeLinecap="round"/>
-   <rect x="161" y="249" width="99" height="55" rx="25" fill="#202920" stroke="#aab3a4" strokeWidth="3"/>
-   <path d="M185 274l10 9 16-19" fill="none" stroke="url(#m-lime)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
-   <path d="M220 278h20" stroke="#d4af37" strokeWidth="4" strokeLinecap="round"/>
-   <path d="M109 151c-33 1-54 19-57 43-2 15 8 26 21 25 15-1 26-17 37-34l17-15" fill="url(#m-shell)" stroke="#aeb5a8" strokeWidth="4"/>
-   <path d="M59 193c-16-7-25-20-19-28 6-8 17-3 24 5-4-14 4-22 13-17 6 4 6 15 3 24l18 4" fill="url(#m-shell)" stroke="#aeb5a8" strokeWidth="3" strokeLinejoin="round"/>
-   <path d="M292 159c22 9 35 28 31 45-3 12-15 16-25 8-11-9-15-25-16-42" fill="url(#m-shell)" stroke="#aeb5a8" strokeWidth="4"/>
-   <path d="M299 202c11 2 21 10 20 18-1 7-10 10-18 6" fill="none" stroke="#aeb5a8" strokeWidth="4" strokeLinecap="round"/>
-   <path d="M209 78V55" stroke="#aeb5a8" strokeWidth="9" strokeLinecap="round"/>
-   <circle cx="209" cy="47" r="15" fill="url(#m-gold)" stroke="#b28c20" strokeWidth="3"/>
-   <circle cx="209" cy="47" r="6" fill="#c8ff00"/>
-   <path d="M209 67c-68 0-112 38-112 102v25c0 57 46 90 112 90s112-33 112-90v-25c0-64-44-102-112-102z" fill="url(#m-shell)" stroke="#aab2a5" strokeWidth="4"/>
-   <path d="M111 155c0-49 37-77 98-77s98 28 98 77v32c0 45-38 72-98 72s-98-27-98-72z" fill="url(#m-face)" stroke="#c8cec2" strokeWidth="4"/>
-   <path d="M130 115c19-20 46-29 79-29" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" opacity=".75"/>
-   <path d="M287 116c-10-13-22-21-39-26" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".35"/>
-   <path d="M148 161c9-17 24-25 42-23" fill="none" stroke="#64705b" strokeWidth="3" opacity=".45"/>
-   <path d="M228 138c18-2 33 6 43 23" fill="none" stroke="#64705b" strokeWidth="3" opacity=".45"/>
-   <path d="M149 166c8-18 23-24 38-20" fill="none" stroke="url(#m-lime)" strokeWidth="11" strokeLinecap="round" filter="url(#m-eye-glow)"/>
-   <path d="M231 146c15-4 30 2 39 20" fill="none" stroke="url(#m-lime)" strokeWidth="11" strokeLinecap="round" filter="url(#m-eye-glow)"/>
-   <path d="M181 202c15 13 39 13 55 0" fill="none" stroke="#d4af37" strokeWidth="5" strokeLinecap="round"/>
-   <path d="M100 163h-17m252 0h-17" stroke="#c8ff00" strokeWidth="5" strokeLinecap="round"/>
-   <circle cx="75" cy="163" r="16" fill="url(#m-shell)" stroke="url(#m-gold)" strokeWidth="5"/>
-   <circle cx="343" cy="163" r="16" fill="url(#m-shell)" stroke="url(#m-gold)" strokeWidth="5"/>
-   <circle cx="343" cy="163" r="8" fill="#1c2516" stroke="#c8ff00" strokeWidth="2"/>
-   <path d="M337 168l6-11 6 11" fill="none" stroke="#c8ff00" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-  </g>
-  <g fill="#c8ff00"><path d="M355 70l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><circle cx="54" cy="102" r="4"/><circle cx="373" cy="246" r="5"/></g>
-  <path d="M50 264l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#d4af37"/>
+ return <svg className="melora-robot" viewBox="0 0 460 410" role="img" aria-label="MELORA's friendly pearl-white robot with a glossy dark face and neon-lime eyes">
+ <defs>
+  <linearGradient id="bot-shell" x1="0" y1="0" x2=".9" y2="1"><stop stopColor="#FFFFFF"/><stop offset=".28" stopColor="#F7F8F1"/><stop offset=".62" stopColor="#DDE1D5"/><stop offset="1" stopColor="#AAB3A5"/></linearGradient>
+  <linearGradient id="bot-side" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFFFFF"/><stop offset=".55" stopColor="#D3D9CC"/><stop offset="1" stopColor="#929D8D"/></linearGradient>
+  <linearGradient id="bot-screen" x1="0" y1="0" x2=".3" y2="1"><stop stopColor="#29332B"/><stop offset=".45" stopColor="#0D140F"/><stop offset="1" stopColor="#020503"/></linearGradient>
+  <linearGradient id="bot-lime" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#F0FFB0"/><stop offset=".35" stopColor="#C8FF00"/><stop offset="1" stopColor="#8BB900"/></linearGradient>
+  <linearGradient id="bot-gold" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFF0A1"/><stop offset=".48" stopColor="#D4AF37"/><stop offset="1" stopColor="#9A7513"/></linearGradient>
+  <radialGradient id="bot-aura"><stop stopColor="#C8FF00" stopOpacity=".34"/><stop offset="1" stopColor="#C8FF00" stopOpacity="0"/></radialGradient>
+  <filter id="bot-shadow" x="-35%" y="-35%" width="170%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="13"/><feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="bot-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <ellipse cx="228" cy="377" rx="142" ry="20" fill="#879C28" opacity=".14"/><ellipse cx="228" cy="366" rx="150" ry="35" fill="url(#bot-aura)"/>
+ <g filter="url(#bot-shadow)">
+  <path d="M144 270c-39-5-64 15-68 45-3 21 11 35 29 32 17-3 28-21 39-38l22-16M311 270c39-5 64 15 68 45 3 21-11 35-29 32-17-3-28-21-39-38l-22-16" fill="url(#bot-side)" stroke="#AEB8A9" strokeWidth="3"/>
+  <path d="M155 262c-16 25-21 55-13 83 5 17 20 26 39 26h94c19 0 34-9 39-26 8-28 3-58-13-83z" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="3"/>
+  <path d="M169 280c24-16 99-17 126 0" fill="none" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" opacity=".82"/>
+  <path d="M184 320c0-13 11-23 24-23h40c13 0 24 10 24 23v24h-88z" fill="#202A21" stroke="#C7CEC0" strokeWidth="4"/><path d="M207 329h42" stroke="url(#bot-lime)" strokeWidth="5" strokeLinecap="round"/><path d="M214 340h28" stroke="#D4AF37" strokeWidth="3" strokeLinecap="round"/>
+  <path d="M133 278c-27 5-48-7-55-28-7-21 4-39 20-39 17 0 25 18 34 34l20 19" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="4"/>
+  <path d="M95 220c-17-3-28-14-25-25 3-10 15-12 24-3-3-15 5-23 15-18 8 4 8 17 4 26 14-8 24-2 21 8-2 9-13 15-25 16" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="3.5" strokeLinejoin="round"/>
+  <path d="M319 277c25 4 40 20 38 39-2 15-15 22-27 14-10-7-16-21-20-37" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="4"/>
+  <path d="M229 75V51" stroke="#AAB4A6" strokeWidth="10" strokeLinecap="round"/><circle cx="229" cy="43" r="17" fill="url(#bot-gold)" stroke="#B58D1C" strokeWidth="3"/><circle cx="229" cy="43" r="7" fill="#C8FF00"/>
+  <path d="M229 68c-76 0-125 46-125 121v38c0 65 50 105 125 105s125-40 125-105v-38c0-75-49-121-125-121z" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="4"/>
+  <path d="M122 183c0-60 41-94 107-94s107 34 107 94v39c0 54-42 86-107 86s-107-32-107-86z" fill="url(#bot-screen)" stroke="#CBD2C4" strokeWidth="5"/>
+  <path d="M143 147c21-27 48-39 86-41" fill="none" stroke="#FFFFFF" strokeWidth="8" strokeLinecap="round" opacity=".75"/><path d="M322 146c-11-18-25-29-43-35" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".28"/>
+  <path d="M158 202c10-22 28-31 49-28M251 174c21-3 39 6 50 28" fill="none" stroke="#61732B" strokeWidth="15" strokeLinecap="round" opacity=".3"/>
+  <path d="M158 202c10-22 28-31 49-28M251 174c21-3 39 6 50 28" fill="none" stroke="url(#bot-lime)" strokeWidth="12" strokeLinecap="round" filter="url(#bot-glow)"/>
+  <path d="M199 246c17 15 43 15 60 0" fill="none" stroke="url(#bot-gold)" strokeWidth="5" strokeLinecap="round"/>
+  <rect x="91" y="185" width="35" height="57" rx="17" fill="url(#bot-side)" stroke="#AAB4A6" strokeWidth="3"/><circle cx="108.5" cy="213" r="11" fill="#1B241B" stroke="url(#bot-gold)" strokeWidth="4"/>
+  <rect x="332" y="185" width="35" height="57" rx="17" fill="url(#bot-side)" stroke="#AAB4A6" strokeWidth="3"/><circle cx="349.5" cy="213" r="11" fill="#1B241B" stroke="#C8FF00" strokeWidth="3"/><path d="M343 218l6-11 6 11" fill="none" stroke="#C8FF00" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+ </g>
+ <g fill="#C8FF00"><path d="M377 91l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><circle cx="62" cy="135" r="4"/><circle cx="394" cy="286" r="5"/></g><path d="M67 303l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#D4AF37"/>
  </svg>;
 }
