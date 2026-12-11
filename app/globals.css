@@ -23,3 +23,16 @@
 .habits-section-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 12px}.habits-section-header h2{margin:4px 0 0;font-family:var(--font-display);font-size:18px;letter-spacing:-.4px}.goals-title{margin-top:27px}.habits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.habit-card{padding:17px;border:1px solid #e8e2d7;border-radius:17px;background:#fffefa;box-shadow:var(--shadow)}.habit-card-top{display:flex;align-items:center;justify-content:space-between}.habit-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#f1f6d9;color:#91ad00}.habit-icon svg{width:18px}.habit-card h3{margin:13px 0 5px;font-family:var(--font-display);font-size:14px}.habit-card p{margin:0;color:#77796f;font-size:10px}.habit-actions{display:flex;align-items:center;gap:7px;margin-top:14px}.habit-actions .primary-button,.habit-actions .secondary-button{min-height:34px;padding:0 10px;font-size:9px}.habit-empty{grid-column:1/-1;padding:19px;border:1px dashed #ddd8ca;border-radius:14px;color:#77796f;background:#faf9f4;font-size:11px}.theme-dark .habit-card,.theme-dark .search-results{background:#22241d;border-color:#3b3d31;color:#f5f3ef}.theme-dark .habit-card p{color:#c0bfb2}.theme-dark .search-results button:hover{background:#303328}
 @media(max-width:720px){.habits-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.habits-grid{grid-template-columns:1fr}}
+
+/* Refined MELORA identity: open monogram and sculpted companion. */
+.brand-lockup{gap:9px}
+.brand-symbol{width:46px;height:42px;overflow:visible;border:0;border-radius:0;background:transparent;color:#b5e600;box-shadow:none}
+.brand-symbol>svg{width:46px;height:38px;filter:drop-shadow(0 3px 3px rgba(155,190,0,.12))}
+.brand-word{font-size:22px;letter-spacing:-1.15px}
+.brand-word small{font-size:8px;letter-spacing:.05px;font-weight:600}
+.composer-brand .brand-symbol{width:25px;height:23px}
+.composer-brand .brand-symbol svg{width:25px;height:21px}
+.hero-art .melora-robot{width:min(70%,370px);max-height:320px;left:2%;bottom:32px;filter:drop-shadow(0 16px 18px rgba(41,47,25,.2))}
+.feature-robot .melora-robot{width:205px;max-height:210px}
+@media(max-width:720px){.hero-art .melora-robot{width:64%;max-height:245px;left:0;bottom:28px}}
+@media(max-width:480px){.hero-art .melora-robot{width:66%;max-height:220px;left:-1%;bottom:25px}}
