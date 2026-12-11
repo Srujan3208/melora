@@ -1,5 +1,3 @@
-import { Sparkles } from "lucide-react";
-
 export function MeloraCompanion() {
   return (
     <svg className="melora-robot" viewBox="0 0 360 330" role="img" aria-label="MELORA friendly 3D-inspired AI robot companion">
