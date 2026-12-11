@@ -8,14 +8,14 @@ export const metadata: Metadata = {
     template: "%s | MELORA",
   },
   description:
-    "A thoughtful personal companion for capturing tasks, notes and goals. Keep everyday life a little clearer with MELORA.",
+    "MELORA is your thoughtful AI life companion for organising tasks, reminders, calendar events, notes, goals and everyday routines.",
   applicationName: "MELORA",
-  keywords: ["personal productivity", "tasks", "notes", "goals", "personal companion"],
+  keywords: ["MELORA", "AI life companion", "personal assistant", "tasks", "reminders", "calendar", "notes", "goals", "habits", "automation"],
   openGraph: {
     type: "website",
     siteName: "MELORA",
-    title: "MELORA — Make room for what matters",
-    description: "A thoughtful personal space for the things you want to remember.",
+    title: "MELORA — Your AI Life Companion",
+    description: "Your thoughtful space for tasks, reminders, calendar, notes, goals and everyday life.",
   },
   twitter: {
     card: "summary",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050606",
+  themeColor: "#F5F3EF",
   width: "device-width",
   initialScale: 1,
 };
