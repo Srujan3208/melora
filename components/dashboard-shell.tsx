@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, CalendarDays, Check,
   CheckCheck, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3,
-  Command, Compass, Ellipsis, Flag, Folder, LayoutDashboard, ListTodo,
+  Compass, Ellipsis, Folder, LayoutDashboard, ListTodo,
   Menu, Mic, MoreHorizontal, Plus, Search, Send, Settings2, Sparkles,
   Target, X, Zap,
 } from "lucide-react";
