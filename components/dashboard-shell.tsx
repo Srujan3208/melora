@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useRef, type FormEvent, type CSSProperties, type ReactNode, type Dispatch, type SetStateAction } from "react";
 import {
-  Activity, AlarmClock, ArrowRight, Bell, CalendarDays, Check, CheckCircle2, ChevronDown, Clock3,
+  Activity, AlarmClock, ArrowRight, ArrowUpRight, Bell, CalendarDays, Check, CheckCircle2, ChevronDown, Clock3,
   FileText, FolderOpen, Headphones, Home, ListChecks, ListTodo, Menu, Mic, Paperclip, Phone, Plus, Search, Send,
   ShieldCheck, Sparkles, Target, Trash2, X, Zap, Brain, Plug, MessageCircle, Moon, Sun, CalendarClock,
 } from "lucide-react";
