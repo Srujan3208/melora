@@ -6,6 +6,35 @@ MELORA is a proactive personal AI companion designed to help people remember, or
 
 > Product status: frontend foundation is being built. Features described as planned are not represented as completed backend capabilities.
 
+## Current web preview — verified scope
+
+The current web client is a **local-first frontend preview**, not a connected production account.
+
+| Area | Current behavior | Production integration |
+|---|---|---|
+| Tasks | Create, search, complete, remove; saved in this browser | Not connected |
+| Notes | Create and delete; saved in this browser | Not connected |
+| Goals | Create and delete; initial progress is 0% | Not connected |
+| Calendar | Honest disconnected state; no invented events | Not connected |
+| AI assistant | Shows the entry point and clearly reports that AI is not connected | Not connected |
+| Voice input | Visible but disabled until a voice service exists | Not connected |
+| Authentication | No account or login flow is claimed | Not connected |
+| Reminders and notifications | Not active; no fake delivery status | Not connected |
+
+Local workspace data uses browser localStorage on this device only. Clearing browser data can remove it. It is not synchronized, backed up, encrypted as an account service, or available on another device. Do not enter sensitive information into this preview.
+
+The dashboard uses empty states instead of sample tasks, fake reminders, fabricated calendar events, or invented focus statistics. The companion illustration is an original inline SVG. The application shell is intentionally excluded from search indexing until public marketing pages and authenticated private routes are separated.
+
+## Frontend quality baseline
+
+- Intentional MELORA identity and token-driven styling.
+- Responsive workspace navigation and layouts for desktop, tablet, and mobile.
+- Keyboard-visible focus, semantic controls, and reduced-motion support.
+- Browser-local persistence with explicit local-only status.
+- No external font request; system font stacks avoid a blocking third-party font fetch.
+- Page metadata and social metadata; private workspace is noindex by design.
+- GitHub Actions runs lint, TypeScript checking, and a production build.
+
 ## Product principles
 
 - **Dependable, not noisy:** proactive assistance with user-controlled timing, quiet hours, frequency limits, and opt-outs.
