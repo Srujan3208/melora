@@ -2,21 +2,23 @@ import type { ReactNode } from "react";
 
 export function BrandMark({ compact = false }: { compact?: boolean }): ReactNode {
   return (
-    <div className="brand-lockup" aria-label="MELORA">
+    <div className={`brand-lockup ${compact ? "brand-lockup-compact" : ""}`} aria-label="MELORA">
       <span className="brand-symbol" aria-hidden="true">
-        <svg viewBox="0 0 52 42" role="presentation">
+        <svg viewBox="0 0 60 46" role="presentation" focusable="false">
           <defs>
             <linearGradient id="melora-mark" x1="0" y1="0" x2="1" y2="1">
-              <stop stopColor="#D9FF38" />
-              <stop offset="1" stopColor="#A9D900" />
+              <stop stopColor="#E5FF65" />
+              <stop offset=".48" stopColor="#C8FF00" />
+              <stop offset="1" stopColor="#91B900" />
             </linearGradient>
           </defs>
-          <path d="M3 34.5 14.1 7.8c.8-1.9 2.2-2.9 4.1-2.9h3.1c1.5 0 2.7.8 3.4 2.2L31 23.2 37.7 7c.6-1.4 1.8-2.1 3.4-2.1h3.1c1.8 0 3.1 1 3.9 2.8L52 20.2l-5.2 14.3-8-18.2-8 19.3h-7.5L17.6 18l-7 16.5z" fill="url(#melora-mark)" />
+          <path d="M4 38 16.4 8.2c.8-2 2.3-3 4.4-3h3.4c1.6 0 2.9.9 3.7 2.4L36 26.1 43.3 7.9c.7-1.7 2-2.6 3.8-2.6h3.3c2 0 3.4 1.1 4.2 3L60 22.8l-5.5 15.1-8.7-19.2-8.6 19.3h-8.1L20.1 17.5 12.4 38z" fill="url(#melora-mark)" />
+          <path d="m8 36 10.8-25.7M39 35.5l9.2-22" fill="none" stroke="#F5FFD0" strokeWidth="1.4" strokeLinecap="round" opacity=".58" />
         </svg>
       </span>
       {!compact && (
         <span className="brand-word">
-          MELORA<span className="brand-period">.</span>
+          MELORA
           <small>Your AI Life Companion</small>
         </span>
       )}
