@@ -18,6 +18,42 @@ type Store = { tasks: Task[]; notes: Note[]; goals: Goal[] };
 
 const STORAGE_KEY = "melora.workspace.v1";
 const emptyStore: Store = { tasks: [], notes: [], goals: [] };
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function readTasks(value: unknown): Task[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is Task => isRecord(item)
+    && typeof item.id === "string"
+    && typeof item.title === "string"
+    && typeof item.due === "string"
+    && typeof item.done === "boolean"
+    && (item.priority === "High" || item.priority === "Medium" || item.priority === "Low"));
+}
+
+function readNotes(value: unknown): Note[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is Note => isRecord(item)
+    && typeof item.id === "string"
+    && typeof item.title === "string"
+    && typeof item.body === "string"
+    && typeof item.updatedAt === "string"
+    && !Number.isNaN(Date.parse(item.updatedAt)));
+}
+
+function readGoals(value: unknown): Goal[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is Goal => isRecord(item)
+    && typeof item.id === "string"
+    && typeof item.title === "string"
+    && typeof item.detail === "string"
+    && typeof item.progress === "number"
+    && Number.isFinite(item.progress)
+    && item.progress >= 0
+    && item.progress <= 100);
+}
 const navigation = [
   { label: "Overview" as const, icon: LayoutDashboard },
   { label: "Tasks" as const, icon: ListTodo },
@@ -52,9 +88,9 @@ export function DashboardShell() {
         // Hydrate browser-only data after mount; the server snapshot remains intentionally empty.
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setStore({
-          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
-          notes: Array.isArray(parsed.notes) ? parsed.notes : [],
-          goals: Array.isArray(parsed.goals) ? parsed.goals : [],
+          tasks: readTasks(parsed.tasks),
+          notes: readNotes(parsed.notes),
+          goals: readGoals(parsed.goals),
         });
       }
     } catch {
