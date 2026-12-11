@@ -3,11 +3,30 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MELORA — Your day, thoughtfully handled",
+  title: {
+    default: "MELORA — Make room for what matters",
+    template: "%s | MELORA",
+  },
   description:
-    "A thoughtful personal AI companion to help you remember, organize, and follow through.",
+    "A thoughtful personal companion for capturing tasks, notes and goals. Keep everyday life a little clearer with MELORA.",
   applicationName: "MELORA",
-  robots: { index: false, follow: false },
+  keywords: ["personal productivity", "tasks", "notes", "goals", "personal companion"],
+  openGraph: {
+    type: "website",
+    siteName: "MELORA",
+    title: "MELORA — Make room for what matters",
+    description: "A thoughtful personal space for the things you want to remember.",
+  },
+  twitter: {
+    card: "summary",
+    title: "MELORA — Make room for what matters",
+    description: "A thoughtful personal space for the things you want to remember.",
+  },
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: { index: false, follow: false },
+  },
 };
 
 export const viewport: Viewport = {
@@ -16,9 +35,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
       <body>{children}</body>
