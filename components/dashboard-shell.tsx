@@ -9,6 +9,7 @@ import {
   Target, X, Zap,
 } from "lucide-react";
 import { BrandMark } from "./brand-mark";
+import { MeloraCompanion } from "./melora-companion";
 
 type Section = "Overview" | "My tasks" | "Calendar" | "Notes" | "Goals";
 type Task = { id: number; title: string; time: string; tag: string; done: boolean; priority: "High" | "Medium" | "Low" };
