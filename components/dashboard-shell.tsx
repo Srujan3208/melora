@@ -2,247 +2,145 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
-  ArrowUpRight, CalendarDays, Check, CheckCircle2, ChevronDown,
-  ChevronRight, Circle, Clock3, FileText, Flag, FolderOpen,
-  LayoutDashboard, ListTodo, Menu, Mic, MoreHorizontal, Plus, Search,
-  Send, Settings2, Sparkles, Target, X, Zap,
+  Activity, AlarmClock, ArrowDown, ArrowRight, ArrowUpRight, Bell, CalendarDays,
+  Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Circle, Clock3,
+  Command, FileText, Flag, FolderOpen, Headphones, Home, LayoutDashboard, ListChecks,
+  ListTodo, Menu, Mic, MoreHorizontal, Paperclip, Phone, Plus, Search, Send,
+  Settings2, ShieldCheck, Sparkles, Target, Trash2, Users, WandSparkles, X, Zap,
+  Brain, Plug, MessageCircle, Moon, Sun, SlidersHorizontal, CalendarClock, Pause, Play,
 } from "lucide-react";
 import { BrandMark } from "./brand-mark";
 import { MeloraCompanion } from "./melora-companion";
 
-type Section = "Overview" | "Tasks" | "Calendar" | "Notes" | "Goals";
-type Task = { id: string; title: string; due: string; priority: "High" | "Medium" | "Low"; done: boolean };
-type Note = { id: string; title: string; body: string; updatedAt: string };
-type Goal = { id: string; title: string; detail: string; progress: number };
-type Store = { tasks: Task[]; notes: Note[]; goals: Goal[] };
-
-const STORAGE_KEY = "melora.workspace.v1";
-const emptyStore: Store = { tasks: [], notes: [], goals: [] };
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
-
-function readTasks(value: unknown): Task[] {
-  if (!Array.isArray(value)) return [];
-  return value.filter((item): item is Task => isRecord(item)
-    && typeof item.id === "string"
-    && typeof item.title === "string"
-    && typeof item.due === "string"
-    && typeof item.done === "boolean"
-    && (item.priority === "High" || item.priority === "Medium" || item.priority === "Low"));
-}
-
-function readNotes(value: unknown): Note[] {
-  if (!Array.isArray(value)) return [];
-  return value.filter((item): item is Note => isRecord(item)
-    && typeof item.id === "string"
-    && typeof item.title === "string"
-    && typeof item.body === "string"
-    && typeof item.updatedAt === "string"
-    && !Number.isNaN(Date.parse(item.updatedAt)));
-}
-
-function readGoals(value: unknown): Goal[] {
-  if (!Array.isArray(value)) return [];
-  return value.filter((item): item is Goal => isRecord(item)
-    && typeof item.id === "string"
-    && typeof item.title === "string"
-    && typeof item.detail === "string"
-    && typeof item.progress === "number"
-    && Number.isFinite(item.progress)
-    && item.progress >= 0
-    && item.progress <= 100);
-}
-const navigation = [
-  { label: "Overview" as const, icon: LayoutDashboard },
-  { label: "Tasks" as const, icon: ListTodo },
-  { label: "Calendar" as const, icon: CalendarDays },
-  { label: "Notes" as const, icon: FileText },
-  { label: "Goals" as const, icon: Target },
+type Section = "Home" | "AI Companion" | "Tasks" | "Reminders" | "Calendar" | "Notes" | "Goals & Habits" | "Automation" | "Call Centre" | "Integrations" | "Memory" | "Analytics";
+type Task = { id:string; title:string; due:string; priority:"High"|"Medium"|"Low"; done:boolean; category:string };
+type Note = { id:string; title:string; body:string; updatedAt:string };
+type Goal = { id:string; title:string; detail:string; progress:number };
+type Reminder = { id:string; title:string; when:string; repeat:string; done:boolean };
+type EventItem = { id:string; title:string; when:string; detail:string };
+type Store = { tasks:Task[]; notes:Note[]; goals:Goal[]; reminders:Reminder[]; events:EventItem[]; automations:string[] };
+const KEY="melora.workspace.v2";
+const empty:Store={tasks:[],notes:[],goals:[],reminders:[],events:[],automations:[]};
+const nav:{label:Section;icon:typeof Home;group:string}[]=[
+ {label:"Home",icon:Home,group:"YOUR SPACE"},{label:"AI Companion",icon:MessageCircle,group:"YOUR SPACE"},
+ {label:"Tasks",icon:ListTodo,group:"YOUR SPACE"},{label:"Reminders",icon:Bell,group:"YOUR SPACE"},
+ {label:"Calendar",icon:CalendarDays,group:"YOUR SPACE"},{label:"Notes",icon:FileText,group:"YOUR SPACE"},
+ {label:"Goals & Habits",icon:Target,group:"GROW"},{label:"Automation",icon:Zap,group:"GROW"},
+ {label:"Call Centre",icon:Phone,group:"CONNECT"},{label:"Integrations",icon:Plug,group:"CONNECT"},
+ {label:"Memory",icon:Brain,group:"PERSONAL"},{label:"Analytics",icon:Activity,group:"PERSONAL"}
 ];
-
-function dateLabel(date: Date, options: Intl.DateTimeFormatOptions) {
-  return new Intl.DateTimeFormat("en-IN", options).format(date);
+const valid=(v:unknown):v is Record<string,unknown>=>typeof v==="object"&&v!==null;
+function hydrate(raw:string|null):Store {
+ if(!raw)return empty;
+ try { const p=JSON.parse(raw) as Partial<Record<keyof Store,unknown>>;
+ const tasks=Array.isArray(p.tasks)?p.tasks.filter((x):x is Task=>valid(x)&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.due==="string"&&typeof x.done==="boolean"&&["High","Medium","Low"].includes(String(x.priority))&&typeof x.category==="string"):[];
+ const notes=Array.isArray(p.notes)?p.notes.filter((x):x is Note=>valid(x)&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.body==="string"&&typeof x.updatedAt==="string"):[];
+ const goals=Array.isArray(p.goals)?p.goals.filter((x):x is Goal=>valid(x)&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.detail==="string"&&typeof x.progress==="number"&&x.progress>=0&&x.progress<=100):[];
+ const reminders=Array.isArray(p.reminders)?p.reminders.filter((x):x is Reminder=>valid(x)&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.when==="string"&&typeof x.repeat==="string"&&typeof x.done==="boolean"):[];
+ const events=Array.isArray(p.events)?p.events.filter((x):x is EventItem=>valid(x)&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.when==="string"&&typeof x.detail==="string"):[];
+ const automations=Array.isArray(p.automations)?p.automations.filter((x):x is string=>typeof x==="string"):[];
+ return {tasks,notes,goals,reminders,events,automations};
+ } catch{return empty;}
+}
+const id=()=>crypto.randomUUID();
+const dateText=(d:Date,opts:Intl.DateTimeFormatOptions)=>new Intl.DateTimeFormat("en-IN",opts).format(d);
+const todayInput=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
+const automationIdeas=["Daily morning briefing","Assignment deadline reminder","Weekly planning review","Evening task recap"];
+const demoMemory=["No personal memories have been added in this local workspace."];
+export function DashboardShell(){
+ const [section,setSection]=useState<Section>("Home"),[store,setStore]=useState<Store>(empty),[ready,setReady]=useState(false);
+ const [mobileNav,setMobileNav]=useState(false),[query,setQuery]=useState(""),[toast,setToast]=useState("");
+ const [modal,setModal]=useState<"task"|"note"|"goal"|"reminder"|"event"|null>(null);
+ const [title,setTitle]=useState(""),[detail,setDetail]=useState(""),[when,setWhen]=useState(todayInput()),[priority,setPriority]=useState<Task["priority"]>("Medium");
+ const [assistantText,setAssistantText]=useState(""),[dark,setDark]=useState(false),[showNotifications,setShowNotifications]=useState(false);
+ useEffect(()=>{setStore(hydrate(window.localStorage.getItem(KEY)));setReady(true);},[]);
+ useEffect(()=>{if(!ready)return;try{window.localStorage.setItem(KEY,JSON.stringify(store));}catch{setToast("This browser is out of storage space. Export or remove some items.");}},[store,ready]);
+ useEffect(()=>{if(!toast)return;const t=window.setTimeout(()=>setToast(""),3200);return()=>window.clearTimeout(t);},[toast]);
+ const active=store.tasks.filter(x=>!x.done),completed=store.tasks.length-active.length;
+ const doneReminders=store.reminders.filter(x=>x.done).length;
+ const totalGoal=store.goals.length?Math.round(store.goals.reduce((n,g)=>n+g.progress,0)/store.goals.length):0;
+ const filtered=useMemo(()=>store.tasks.filter(x=>x.title.toLowerCase().includes(query.toLowerCase())),[store.tasks,query]);
+ const currentDate=new Date();
+ function open(kind:NonNullable<typeof modal>){setTitle("");setDetail("");setWhen(todayInput());setPriority("Medium");setModal(kind);}
+ function save(e:FormEvent){e.preventDefault();const t=title.trim();if(!t)return;const uid=id();
+  if(modal==="task")setStore(s=>({...s,tasks:[{id:uid,title:t,due:when?dateText(new Date(when),{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"No due date",priority,done:false,category:"Personal"},...s.tasks]}));
+  if(modal==="note")setStore(s=>({...s,notes:[{id:uid,title:t,body:detail,updatedAt:new Date().toISOString()},...s.notes]}));
+  if(modal==="goal")setStore(s=>({...s,goals:[{id:uid,title:t,detail,progress:0},...s.goals]}));
+  if(modal==="reminder")setStore(s=>({...s,reminders:[{id:uid,title:t,when:when?new Date(when).toISOString():"",repeat:"Does not repeat",done:false},...s.reminders]}));
+  if(modal==="event")setStore(s=>({...s,events:[{id:uid,title:t,when:when?new Date(when).toISOString():"",detail},...s.events]}));
+  setModal(null);setToast("Saved in this browser");
+ }
+ function toggleTask(uid:string){setStore(s=>({...s,tasks:s.tasks.map(t=>t.id===uid?{...t,done:!t.done}:t)}));}
+ function removeTask(uid:string){setStore(s=>({...s,tasks:s.tasks.filter(t=>t.id!==uid)}));}
+ function assistant(e:FormEvent){e.preventDefault();if(!assistantText.trim())return;setToast("AI is not connected yet. Your message was not sent.");}
+ function pageTitle(){return section==="Home"?"Your day, thoughtfully handled":section;}
+ const grouped=nav.reduce((acc,item)=>{(acc[item.group]??=[]).push(item);return acc;},{} as Record<string,typeof nav>);
+ return <main className={\`app-frame \${dark?"theme-dark":""}\`}>
+  <aside className={\`sidebar \${mobileNav?"sidebar-open":""}\`} aria-label="Main navigation">
+   <div className="sidebar-brand"><BrandMark/><button className="icon-button mobile-close" onClick={()=>setMobileNav(false)} aria-label="Close navigation"><X size={18}/></button></div>
+   <div className="workspace-switch"><span className="workspace-avatar">M</span><span className="workspace-copy"><strong>Personal workspace</strong><small>Private to this browser</small></span><ChevronDown size={15}/></div>
+   <nav className="nav-groups">{Object.entries(grouped).map(([group,items])=><div className="nav-group" key={group}><span className="nav-caption">{group}</span>{items.map(({label,icon:Icon})=><button key={label} className={\`nav-link \${section===label?"active":""}\`} onClick={()=>{setSection(label);setMobileNav(false);}} aria-current={section===label?"page":undefined}><Icon size={18} strokeWidth={1.8}/><span>{label}</span>{label==="Tasks"&&active.length>0&&<span className="nav-count">{active.length}</span>}</button>)}</div>)}</nav>
+   <div className="sidebar-bottom"><div className="sidebar-pro-card"><div className="pro-crown">✦</div><strong>MELORA, with you.</strong><p>Your thoughtful companion for the things you want to remember.</p><span className="local-badge"><ShieldCheck size={12}/> Local preview</span></div><div className="profile-row"><div className="profile-avatar">M</div><div className="profile-copy"><strong>Personal workspace</strong><small>Local mode · No account</small></div><Settings2 size={17}/></div></div>
+  </aside>
+  {mobileNav&&<button className="mobile-scrim" aria-label="Close navigation overlay" onClick={()=>setMobileNav(false)}/>}
+  <section className="main-panel">
+   <header className="topbar"><div className="topbar-left"><button className="icon-button mobile-menu" onClick={()=>setMobileNav(true)} aria-label="Open navigation"><Menu size={19}/></button><div className="global-search"><Search size={17}/><input aria-label="Search MELORA" placeholder="Search anything in MELORA…" value={query} onChange={e=>setQuery(e.target.value)}/><kbd>Ctrl K</kbd></div></div><div className="topbar-actions"><button className="icon-button theme-toggle" onClick={()=>setDark(v=>!v)} aria-label="Toggle colour theme">{dark?<Sun size={18}/>:<Moon size={18}/>}</button><div className="notification-wrap"><button className="icon-button" onClick={()=>setShowNotifications(v=>!v)} aria-label="Notifications"><Bell size={18}/><i className="notification-dot"/></button>{showNotifications&&<div className="notification-pop"><strong>Notifications</strong><p>No notifications yet. Reminders will appear here when delivery is connected.</p></div>}</div><span className="topbar-divider"/><button className="profile-trigger"><span className="top-avatar">M</span><span><strong>My workspace</strong><small>Personal plan</small></span><ChevronDown size={15}/></button></div></header>
+   <div className="content-wrap">
+    {section==="Home"?<HomeView store={store} active={active.length} completed={completed} goalProgress={totalGoal} setSection={setSection} open={open} toggleTask={toggleTask} assistantText={assistantText} setAssistantText={setAssistantText} assistant={assistant} today={currentDate}/>:
+     <SectionView section={section} store={store} filtered={filtered} query={query} setQuery={setQuery} open={open} toggleTask={toggleTask} removeTask={removeTask} setStore={setStore} toast={setToast}/>}
+    <footer className="workspace-disclaimer"><span><ShieldCheck size={13}/> Your workspace is stored in this browser</span><span>AI, account sync and external services are not connected.</span></footer>
+   </div>
+  </section>
+  {modal&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setModal(null);}}><section className="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div className="modal-top"><div><span className="section-kicker">MELORA WORKSPACE</span><h2 id="modal-title">{({task:"Add a task",note:"Write a note",goal:"Create a goal",reminder:"Set a reminder",event:"Add an event"} as const)[modal]}</h2></div><button className="icon-button" onClick={()=>setModal(null)} aria-label="Close dialog"><X size={18}/></button></div><form onSubmit={save}><label htmlFor="item-title">Title</label><input id="item-title" autoFocus value={title} onChange={e=>setTitle(e.target.value)} placeholder="Give it a clear name…" maxLength={120} required/>{(modal==="task"||modal==="reminder"||modal==="event")&&<><label htmlFor="item-when">Date and time</label><input id="item-when" type="datetime-local" value={when} onChange={e=>setWhen(e.target.value)}/></>}{modal==="task"&&<><label htmlFor="item-priority">Priority</label><select id="item-priority" value={priority} onChange={e=>setPriority(e.target.value as Task["priority"])}><option>Low</option><option>Medium</option><option>High</option></select></>}{(modal==="note"||modal==="goal"||modal==="event")&&<><label htmlFor="item-detail">{modal==="note"?"Your note": "Details"} <span className="optional-label">Optional</span></label><textarea id="item-detail" rows={4} value={detail} onChange={e=>setDetail(e.target.value)} placeholder="Add a little context…"/></>}<p className="modal-hint">Saved on this device only. It is not synced or backed up to an account.</p><div className="modal-actions"><button type="button" className="secondary-button" onClick={()=>setModal(null)}>Cancel</button><button type="submit" className="primary-button" disabled={!title.trim()}><Plus size={15}/> Save</button></div></form></section></div>}
+  {toast&&<div className="toast-message" role="status"><CheckCircle2 size={16}/>{toast}</div>}
+ </main>;
 }
 
-export function DashboardShell() {
-  const [section, setSection] = useState<Section>("Overview");
-  const [store, setStore] = useState<Store>(emptyStore);
-  const [hydrated, setHydrated] = useState(false);
-  const [query, setQuery] = useState("");
-  const [mobileNav, setMobileNav] = useState(false);
-  const [composer, setComposer] = useState<"task" | "note" | "goal" | null>(null);
-  const [title, setTitle] = useState("");
-  const [detail, setDetail] = useState("");
-  const [priority, setPriority] = useState<Task["priority"]>("Medium");
-  const [toast, setToast] = useState("");
-  const [assistantText, setAssistantText] = useState("");
-  const today = new Date();
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<Store>;
-        // Hydrate browser-only data after mount; the server snapshot remains intentionally empty.
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setStore({
-          tasks: readTasks(parsed.tasks),
-          notes: readNotes(parsed.notes),
-          goals: readGoals(parsed.goals),
-        });
-      }
-    } catch {
-      setToast("Your saved workspace could not be read. You can continue with a fresh one.");
-    } finally {
-      setHydrated(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-    } catch {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setToast("Browser storage is full. Export or remove some items to keep saving.");
-    }
-  }, [store, hydrated]);
-
-  useEffect(() => {
-    if (!toast) return;
-    const timeout = window.setTimeout(() => setToast(""), 3200);
-    return () => window.clearTimeout(timeout);
-  }, [toast]);
-
-  const activeTasks = store.tasks.filter((task) => !task.done);
-  const completedTasks = store.tasks.length - activeTasks.length;
-  const filteredTasks = useMemo(() => store.tasks.filter((task) => task.title.toLowerCase().includes(query.toLowerCase())), [store.tasks, query]);
-
-  function toggleTask(id: string) {
-    setStore((current) => ({ ...current, tasks: current.tasks.map((task) => task.id === id ? { ...task, done: !task.done } : task) }));
-  }
-
-  function updateGoalProgress(id: string, delta: number) {
-    setStore((current) => ({ ...current, goals: current.goals.map((goal) => goal.id === id ? { ...goal, progress: Math.max(0, Math.min(100, goal.progress + delta)) } : goal) }));
-  }
-
-  function removeTask(id: string) {
-    setStore((current) => ({ ...current, tasks: current.tasks.filter((task) => task.id !== id) }));
-    setToast("Task removed");
-  }
-
-  function openComposer(kind: "task" | "note" | "goal") {
-    setTitle("");
-    setDetail("");
-    setPriority("Medium");
-    setComposer(kind);
-  }
-
-  function submitComposer(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const cleanTitle = title.trim();
-    if (!cleanTitle) return;
-    const id = crypto.randomUUID();
-    if (composer === "task") {
-      setStore((current) => ({ ...current, tasks: [{ id, title: cleanTitle, due: detail.trim() || "No due date", priority, done: false }, ...current.tasks] }));
-      setToast("Task saved on this device");
-    } else if (composer === "note") {
-      setStore((current) => ({ ...current, notes: [{ id, title: cleanTitle, body: detail.trim(), updatedAt: new Date().toISOString() }, ...current.notes] }));
-      setToast("Note saved on this device");
-    } else if (composer === "goal") {
-      setStore((current) => ({ ...current, goals: [{ id, title: cleanTitle, detail: detail.trim(), progress: 0 }, ...current.goals] }));
-      setToast("Goal saved on this device");
-    }
-    setComposer(null);
-  }
-
-  function handleAssistant(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!assistantText.trim()) return;
-    setToast("The MELORA AI service is not connected yet. Your message was not sent.");
-    setAssistantText("");
-  }
-
-  return (
-    <main className="app-frame">
-      <aside className={`sidebar ${mobileNav ? "sidebar-open" : ""}`} aria-label="Main navigation">
-        <div className="sidebar-brand"><BrandMark /><button className="icon-button mobile-close" onClick={() => setMobileNav(false)} aria-label="Close navigation"><X size={18} /></button></div>
-        <div className="workspace-switch"><span className="workspace-avatar">M</span><span className="workspace-copy"><strong>My workspace</strong><small>Personal space</small></span><ChevronDown size={15} /></div>
-        <div className="nav-group"><span className="nav-caption">YOUR SPACE</span>
-          {navigation.map(({ label, icon: Icon }) => <button key={label} className={`nav-link ${section === label ? "active" : ""}`} onClick={() => { setSection(label); setMobileNav(false); }} aria-current={section === label ? "page" : undefined}><Icon size={17} strokeWidth={1.8} /><span>{label}</span>{label === "Tasks" && activeTasks.length > 0 && <span className="nav-count">{activeTasks.length}</span>}</button>)}
-        </div>
-        <div className="sidebar-bottom">
-          <div className="sidebar-companion"><div className="companion-mark"><Sparkles size={15} /></div><strong>A calmer way to keep up.</strong><p>Your space for the things you want to remember and the life you want to make room for.</p><span className="local-badge"><span /> Private to this browser</span></div>
-          <div className="sidebar-divider" />
-          <div className="profile-row"><div className="profile-avatar">M</div><div className="profile-copy"><strong>Personal workspace</strong><small>Local mode · No account</small></div><Settings2 size={17} className="profile-settings" /></div>
-        </div>
-      </aside>
-      {mobileNav && <button className="mobile-scrim" aria-label="Close navigation overlay" onClick={() => setMobileNav(false)} />}
-      <section className="main-panel">
-        <header className="topbar">
-          <div className="topbar-left"><button className="icon-button mobile-menu" onClick={() => setMobileNav(true)} aria-label="Open navigation"><Menu size={19} /></button><div className="breadcrumb"><span>Workspace</span><ChevronRight size={14} /><strong>{section}</strong></div></div>
-          <div className="topbar-actions"><div className="date-label"><span className="live-dot" />{dateLabel(today, { weekday: "short", day: "numeric", month: "short" })}</div><span className="topbar-divider" /><span className="privacy-label"><span /> Local workspace</span></div>
-        </header>
-        <div className="content-wrap">
-          {section === "Overview" ? (
-            <>
-              <div className="welcome-row"><div><div className="eyebrow"><span className="eyebrow-line" />{dateLabel(today, { weekday: "long", month: "long", day: "numeric", year: "numeric" }).toUpperCase()}</div><h1>Make room for <em>what matters.</em></h1><p className="welcome-subtitle">A little more clarity. A little less to carry.</p></div><button className="primary-button" onClick={() => openComposer("task")}><Plus size={16} /> Add a task</button></div>
-              <section className="assistant-banner">
-                <div className="banner-copy"><div className="assistant-kicker"><span className="assistant-icon"><Sparkles size={13} /></span> YOUR PERSONAL COMPANION</div><h2>Let’s make today<br /><em>feel lighter.</em></h2><p>Capture a thought or tell MELORA what’s on your mind. AI assistance will appear here once connected.</p><form className="assistant-composer" onSubmit={handleAssistant}><input value={assistantText} onChange={(event) => setAssistantText(event.target.value)} placeholder="Write something you want to remember…" aria-label="Message MELORA" /><button type="button" className="composer-mic" disabled aria-label="Voice input is not connected"><Mic size={17} /></button><button type="submit" className="composer-send" aria-label="Send message"><Send size={16} /></button></form><div className="assistant-footnote"><span className="status-dot" /> AI connection not configured <span className="footnote-separator">·</span> Your data stays in this browser</div></div>
-                <div className="companion-stage"><div className="companion-halo" /><MeloraCompanion /><div className="companion-caption"><span className="caption-sparkle"><Sparkles size={12} /></span><span><strong>Here with you</strong><small>Your thoughtful companion</small></span></div></div>
-                <span className="banner-index">M / 01</span>
-              </section>
-              <div className="section-heading stats-heading"><div><span className="section-kicker">A LITTLE CLARITY</span><h3>Your space, at a glance</h3></div><span className="data-context">Saved locally on this device</span></div>
-              <div className="stats-grid">
-                <article className="stat-card"><div className="stat-top"><span>Open tasks</span><span className="stat-icon lime-icon"><ListTodo size={17} /></span></div><div className="stat-value">{activeTasks.length.toString().padStart(2, "0")}</div><div className="stat-foot">{store.tasks.length ? `${completedTasks} completed so far` : "A clear page to begin with"}</div></article>
-                <article className="stat-card"><div className="stat-top"><span>Notes captured</span><span className="stat-icon gold-icon"><FileText size={17} /></span></div><div className="stat-value">{store.notes.length.toString().padStart(2, "0")}</div><div className="stat-foot">Thoughts worth keeping</div></article>
-                <article className="stat-card"><div className="stat-top"><span>Goals in motion</span><span className="stat-icon neutral-icon"><Target size={17} /></span></div><div className="stat-value">{store.goals.length.toString().padStart(2, "0")}</div><div className="stat-foot">Progress at your own pace</div></article>
-              </div>
-              <div className="dashboard-grid">
-                <section className="panel-card task-panel"><div className="panel-heading"><div><span className="section-kicker">ONE STEP AT A TIME</span><h3>Tasks to focus on <span className="heading-count">{activeTasks.length}</span></h3></div><button className="text-button" onClick={() => setSection("Tasks")}>All tasks <ArrowUpRight size={14} /></button></div><div className="task-list">{store.tasks.slice(0, 4).length ? store.tasks.slice(0, 4).map((task) => <TaskRow key={task.id} task={task} onToggle={toggleTask} onRemove={removeTask} />) : <EmptyState icon="tasks" title="A fresh start." description="Add one small thing you’d like to get done today." action="Add your first task" onAction={() => openComposer("task")} />}</div></section>
-                <section className="panel-card quick-panel"><div className="panel-heading"><div><span className="section-kicker">MAKE SPACE</span><h3>Quick capture</h3></div><span className="quick-spark"><Zap size={16} /></span></div><p className="quick-intro">Get it out of your head and into a place you can find it.</p><button className="quick-action" onClick={() => openComposer("task")}><span className="quick-icon lime-icon"><ListTodo size={16} /></span><span><strong>Add a task</strong><small>Something to take care of</small></span><ChevronRight size={16} /></button><button className="quick-action" onClick={() => openComposer("note")}><span className="quick-icon gold-icon"><FileText size={16} /></span><span><strong>Write a note</strong><small>A thought to hold on to</small></span><ChevronRight size={16} /></button><button className="quick-action" onClick={() => openComposer("goal")}><span className="quick-icon neutral-icon"><Flag size={16} /></span><span><strong>Set a goal</strong><small>A direction worth moving toward</small></span><ChevronRight size={16} /></button></section>
-              </div>
-              <div className="footer-note"><span>Made for your everyday.</span><span>Less to remember. More room to live. <span className="footer-star">✳</span></span></div>
-            </>
-          ) : (
-            <WorkspaceView section={section} tasks={filteredTasks} notes={store.notes} goals={store.goals} query={query} setQuery={setQuery} onToggle={toggleTask} onRemove={removeTask} onAdd={openComposer} onDeleteNote={(id) => setStore((current) => ({ ...current, notes: current.notes.filter((note) => note.id !== id) }))} onDeleteGoal={(id) => setStore((current) => ({ ...current, goals: current.goals.filter((goal) => goal.id !== id) }))} onUpdateGoal={updateGoalProgress} />
-          )}
-          <div className="workspace-disclaimer"><span><Circle size={8} /> Local-only preview</span><span>Account sync, reminders, calendar integrations and AI are not connected.</span></div>
-        </div>
-      </section>
-      {composer && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setComposer(null); }}><section className="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div className="modal-top"><div><span className="section-kicker">QUICK CAPTURE</span><h2 id="modal-title">{composer === "task" ? "Add a task" : composer === "note" ? "Write a note" : "Set a goal"}</h2></div><button className="icon-button" onClick={() => setComposer(null)} aria-label="Close dialog"><X size={18} /></button></div><form onSubmit={submitComposer}><label htmlFor="item-title">{composer === "task" ? "What needs doing?" : composer === "note" ? "Give your note a title" : "What would you like to work toward?"}</label><input id="item-title" autoFocus value={title} onChange={(event) => setTitle(event.target.value)} placeholder={composer === "task" ? "e.g. Prepare for tomorrow" : composer === "note" ? "e.g. An idea to explore" : "e.g. Build a consistent routine"} maxLength={120} required />{composer === "task" && <><label htmlFor="item-detail">Due date or time <span className="optional-label">Optional</span></label><input id="item-detail" value={detail} onChange={(event) => setDetail(event.target.value)} placeholder="e.g. Tomorrow, 10:00 AM" maxLength={80} /><label htmlFor="item-priority">Priority</label><select id="item-priority" value={priority} onChange={(event) => setPriority(event.target.value as Task["priority"])}><option>Low</option><option>Medium</option><option>High</option></select></>}{composer !== "task" && <><label htmlFor="item-detail">{composer === "note" ? "Your note" : "A little more detail"} <span className="optional-label">Optional</span></label><textarea id="item-detail" value={detail} onChange={(event) => setDetail(event.target.value)} placeholder={composer === "note" ? "Write freely…" : "What would progress look like?"} rows={4} maxLength={1200} /></>}<div className="modal-hint">Saved only in this browser. It is not synced to an account or cloud.</div><div className="modal-actions"><button type="button" className="secondary-button" onClick={() => setComposer(null)}>Cancel</button><button type="submit" className="primary-button" disabled={!title.trim()}><Plus size={16} /> Save {composer}</button></div></form></section></div>}
-      {toast && <div className="toast-message" role="status"><CheckCircle2 size={16} />{toast}</div>}
-    </main>
-  );
+function HomeView({store,active,completed,goalProgress,setSection,open,toggleTask,assistantText,setAssistantText,assistant,today}:{store:Store;active:number;completed:number;goalProgress:number;setSection:(s:Section)=>void;open:(k:NonNullable<"task"|"note"|"goal"|"reminder"|"event"|null>)=>void;toggleTask:(id:string)=>void;assistantText:string;setAssistantText:(s:string)=>void;assistant:(e:FormEvent)=>void;today:Date}){
+ const actions=[{label:"Chat",icon:MessageCircle,fn:()=>setSection("AI Companion"),tone:"lime"},{label:"Reminder",icon:Bell,fn:()=>open("reminder"),tone:"gold"},{label:"Add task",icon:ListTodo,fn:()=>open("task"),tone:""},{label:"Add event",icon:CalendarDays,fn:()=>open("event"),tone:""},{label:"Automate",icon:Zap,fn:()=>setSection("Automation"),tone:""}];
+ const upcoming=[...store.events].sort((a,b)=>a.when.localeCompare(b.when)).slice(0,3);
+ return <><div className="welcome-row"><div><div className="date-weather"><span className="date-pill"><CalendarDays size={15}/>{dateText(today,{weekday:"short",day:"numeric",month:"short",year:"numeric"})}</span><span className="weather-note">A fresh day to begin</span></div><h1>Good day. <em>Make it yours.</em></h1><p className="welcome-subtitle">A little clarity for everything you have in mind.</p></div><button className="primary-button" onClick={()=>open("task")}><Plus size={16}/> Add a task</button></div>
+ <section className="hero-grid"><div className="hero-copy"><div className="assistant-kicker"><span className="assistant-icon"><Sparkles size={14}/></span> YOUR AI LIFE COMPANION</div><h2>One thoughtful step<br/><em>at a time.</em></h2><p>Capture a thought, organise your day or make a plan. MELORA is your space to bring it all together.</p><div className="quick-actions">{actions.map(({label,icon:Icon,fn,tone})=><button className={\`quick-tile \${tone}\`} key={label} onClick={fn}><Icon size={20}/><span>{label}</span></button>)}</div><div className="assistant-composer-wrap"><form className="assistant-composer" onSubmit={assistant}><span className="composer-brand"><BrandMark compact/></span><input value={assistantText} onChange={e=>setAssistantText(e.target.value)} placeholder="Ask MELORA anything…" aria-label="Ask MELORA anything"/><button type="button" className="composer-tool" disabled title="Attachments are not connected"><Paperclip size={18}/></button><button type="button" className="composer-tool" disabled title="Voice is not connected"><Mic size={19}/></button><button className="composer-send" type="submit" aria-label="Send message"><Send size={18}/></button></form><small>AI connection is not configured yet. Your message will not be sent.</small></div></div><div className="hero-art"><div className="hero-wave hero-wave-one"/><div className="hero-wave hero-wave-two"/><div className="robot-platform"/><MeloraCompanion/><div className="hero-brand-copy"><strong>MELORA</strong><span>Your AI Life Companion</span><div className="soundwave"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><small>PLAN · AUTOMATE · ACHIEVE</small></div></div></section>
+ <div className="dashboard-grid dashboard-grid-main">
+  <section className="panel-card schedule-card"><div className="panel-heading"><div className="heading-with-icon"><CalendarDays/><div><span className="section-kicker">YOUR DAY</span><h3>Today's schedule</h3></div></div><button className="text-button" onClick={()=>setSection("Calendar")}>View calendar <ArrowRight size={14}/></button></div>{upcoming.length?upcoming.map(e=><div className="schedule-row" key={e.id}><span className="schedule-dot"/><strong>{dateText(new Date(e.when),{hour:"2-digit",minute:"2-digit"})}</strong><span>{e.title}</span></div>):<div className="inline-empty"><CalendarDays size={19}/><span>No events planned yet.</span><button onClick={()=>open("event")}>Add event</button></div>}</section>
+  <section className="panel-card focus-card"><div className="panel-heading"><div className="heading-with-icon"><Target/><div><span className="section-kicker">MAKE IT COUNT</span><h3>Today's focus</h3></div></div><button className="icon-button small" onClick={()=>open("task")} aria-label="Add task"><Plus size={17}/></button></div>{store.tasks.slice(0,4).length?store.tasks.slice(0,4).map(t=><div className="focus-row" key={t.id}><button className={\`task-check \${t.done?"checked":""}\`} onClick={()=>toggleTask(t.id)} aria-label={t.done?"Mark incomplete":"Complete task"}>{t.done&&<Check size={13}/>}</button><span className={t.done?"is-done":""}>{t.title}</span></div>):<div className="inline-empty"><ListChecks size={18}/><span>Your focus list is clear.</span><button onClick={()=>open("task")}>Add task</button></div>}<div className="focus-progress"><span style={{width:store.tasks.length?\`\${completed/store.tasks.length*100}%\`:"0%"}}/></div><div className="progress-caption"><span>{completed} of {store.tasks.length} completed</span><strong>{store.tasks.length?Math.round(completed/store.tasks.length*100):0}%</strong></div></section>
+  <section className="panel-card automation-card"><div className="panel-heading"><div className="heading-with-icon"><Zap/><div><span className="section-kicker">SAVE A LITTLE TIME</span><h3>Automation</h3></div></div><button className="text-button" onClick={()=>setSection("Automation")}>Explore <ArrowRight size={14}/></button></div><p>Build routines that take care of repeatable steps. Connect an automation service to activate them.</p><div className="automation-preview"><span><CalendarClock size={17}/> Morning briefing</span><badge-status>Not connected</badge-status></div><div className="automation-preview"><span><Bell size={17}/> Deadline reminder</span><badge-status>Not connected</badge-status></div></section>
+  <section className="panel-card goals-card"><div className="panel-heading"><div className="heading-with-icon"><Target/><div><span className="section-kicker">YOUR DIRECTION</span><h3>Goals & habits</h3></div></div><button className="text-button" onClick={()=>setSection("Goals & Habits")}>View all <ArrowRight size={14}/></button></div><div className="goal-summary"><div className="goal-ring" style={{"--progress":goalProgress} as React.CSSProperties}><div><strong>{goalProgress}%</strong><small>Average progress</small></div></div><div className="goal-stats"><span><CheckCircle2/> {store.goals.length} goals</span><span><Target/> {store.goals.filter(g=>g.progress===100).length} achieved</span></div></div></section>
+  <section className="panel-card reminder-card"><div className="panel-heading"><div className="heading-with-icon"><Bell/><div><span className="section-kicker">DON'T FORGET</span><h3>Reminders</h3></div></div><button className="text-button" onClick={()=>setSection("Reminders")}>View all <ArrowRight size={14}/></button></div><strong className="reminder-number">{store.reminders.filter(r=>!r.done).length.toString().padStart(2,"0")}</strong><p>Active reminders saved locally</p><button className="secondary-button" onClick={()=>open("reminder")}><Plus size={14}/> Set a reminder</button></section>
+  <section className="panel-card call-card"><div className="call-icon"><Phone size={21}/></div><span className="section-kicker">A MORE PERSONAL TOUCH</span><h3>AI Call Centre</h3><p>Explore consent-based voice reminders and follow-ups when a calling provider is connected.</p><button className="secondary-button" onClick={()=>setSection("Call Centre")}>Explore call centre <ArrowRight size={14}/></button></section>
+ </div>
+ <section className="week-strip"><div className="week-title"><Activity/><strong>Your week at a glance</strong></div><div className="week-metric"><CheckCircle2/><strong>{store.tasks.length}</strong><small>Tasks</small></div><div className="week-metric"><CalendarDays/><strong>{store.events.length}</strong><small>Events</small></div><div className="week-metric"><Bell/><strong>{store.reminders.length}</strong><small>Reminders</small></div><div className="week-metric"><Target/><strong>{store.goals.length}</strong><small>Goals</small></div><div className="week-chart" aria-label="Decorative progress line"><svg viewBox="0 0 180 52" role="img" aria-hidden="true"><path d="M2 42 Q25 8 49 34 T96 23 T143 10 T178 20" fill="none" stroke="#9cc900" strokeWidth="2.5"/><path d="M2 42 Q25 8 49 34 T96 23 T143 10 T178 20 V52 H2Z" fill="#c8ff00" opacity=".12"/></svg></div></section>
+ </>;
 }
 
-function TaskRow({ task, onToggle, onRemove }: { task: Task; onToggle: (id: string) => void; onRemove: (id: string) => void }) {
-  return <div className={`task-row ${task.done ? "task-done" : ""}`}><button className={`task-check ${task.done ? "checked" : ""}`} onClick={() => onToggle(task.id)} aria-label={task.done ? `Mark ${task.title} incomplete` : `Complete ${task.title}`}>{task.done && <Check size={13} />}</button><div className="task-main"><strong>{task.title}</strong><div className="task-meta"><span><Clock3 size={12} />{task.due}</span><i /><span>Personal</span></div></div><span className={`priority priority-${task.priority.toLowerCase()}`}>{task.priority}</span><button className="task-more" aria-label={`Remove ${task.title}`} onClick={() => onRemove(task.id)}><MoreHorizontal size={17} /></button></div>;
+function SectionView({section,store,filtered,query,setQuery,open,toggleTask,removeTask,setStore,toast}:{section:Section;store:Store;filtered:Task[];query:string;setQuery:(v:string)=>void;open:(k:NonNullable<"task"|"note"|"goal"|"reminder"|"event"|null>)=>void;toggleTask:(id:string)=>void;removeTask:(id:string)=>void;setStore:React.Dispatch<React.SetStateAction<Store>>;toast:(v:string)=>void}){
+ const configs:Record<Section,{title:string;description:string;action?:string;kind?:"task"|"note"|"goal"|"reminder"|"event"}>={
+ "AI Companion":{title:"Your AI companion",description:"A thoughtful space for conversation, voice and help with everyday planning."},
+ Tasks:{title:"Your tasks",description:"Keep the important things moving, one clear next step at a time.",action:"Add task",kind:"task"},
+ Reminders:{title:"Reminders",description:"Keep time-sensitive things visible. Local reminders are saved here; push delivery is not configured.",action:"Set reminder",kind:"reminder"},
+ Calendar:{title:"Your calendar",description:"Bring events and commitments into one clear view.",action:"Add event",kind:"event"},
+ Notes:{title:"Your notes",description:"A calm place for ideas, details and things worth remembering.",action:"New note",kind:"note"},
+ "Goals & Habits":{title:"Goals & habits",description:"Turn intentions into manageable milestones and consistent routines.",action:"Create goal",kind:"goal"},
+ Automation:{title:"Your automations",description:"Design repeatable routines. Activation requires a connected automation service."},
+ "Call Centre":{title:"MELORA Call Centre",description:"A consent-first place for voice reminders, scheduled follow-ups and call preferences."},
+ Integrations:{title:"Connected services",description:"Manage external services and permissions in one place."},
+ Memory:{title:"Your personal memory",description:"Review the context MELORA may use. You stay in control of what is remembered."},
+ Analytics:{title:"Your progress",description:"Understand your activity from the information actually saved in this workspace."},
+ Home:{title:"Home",description:"Your personal overview."}
+ };
+ const c=configs[section];
+ return <div className="subpage"><div className="subpage-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> MELORA / WORKSPACE</div><h1>{c.title}</h1><p>{c.description}</p></div>{c.action&&c.kind&&<button className="primary-button" onClick={()=>open(c.kind!)}><Plus size={16}/>{c.action}</button>}</div>
+ {section==="Tasks"&&<section className="panel-card full-panel"><div className="list-toolbar"><label className="list-search"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search your tasks…" aria-label="Search tasks"/></label><span>{filtered.length} tasks</span></div>{filtered.length?filtered.map(t=><div className="task-row full-task" key={t.id}><button className={\`task-check \${t.done?"checked":""}\`} onClick={()=>toggleTask(t.id)} aria-label={t.done?"Mark incomplete":"Complete task"}>{t.done&&<Check size={13}/>}</button><div className="task-main"><strong className={t.done?"is-done":""}>{t.title}</strong><div className="task-meta"><span><Clock3 size={12}/>{t.due}</span><span className={\`priority priority-\${t.priority.toLowerCase()}\`}>{t.priority}</span></div></div><button className="task-more" onClick={()=>removeTask(t.id)} aria-label="Delete task"><Trash2 size={16}/></button></div>):<Empty title={query?"No matching tasks":"Nothing on your list yet"} detail={query?"Try another search.":"Add a task to give your day a little direction."} icon={<ListTodo/>}/>}</section>}
+ {section==="Reminders"&&<section className="panel-card full-panel">{store.reminders.length?store.reminders.map(r=><div className="task-row" key={r.id}><button className={\`task-check \${r.done?"checked":""}\`} onClick={()=>setStore(s=>({...s,reminders:s.reminders.map(x=>x.id===r.id?{...x,done:!x.done}:x)}))} aria-label="Toggle reminder">{r.done&&<Check size={13}/>}</button><div className="task-main"><strong className={r.done?"is-done":""}>{r.title}</strong><div className="task-meta"><span><AlarmClock size={12}/>{r.when?dateText(new Date(r.when),{dateStyle:"medium",timeStyle:"short"}):"No time set"}</span></div></div><span className="status-pill">{r.done?"Completed":"Saved locally"}</span><button className="task-more" onClick={()=>setStore(s=>({...s,reminders:s.reminders.filter(x=>x.id!==r.id)}))} aria-label="Delete reminder"><Trash2 size={15}/></button></div>):<Empty icon={<Bell/>} title="Nothing to remember right now" detail="Create a reminder and keep it visible in your workspace."/>}<div className="integration-notice"><ShieldCheck size={17}/><span>Browser-local reminders do not send push notifications or calls. Connect a delivery service to enable alerts.</span></div></section>}
+ {section==="Calendar"&&<section className="panel-card full-panel">{store.events.length?store.events.slice().sort((a,b)=>a.when.localeCompare(b.when)).map(e=><div className="task-row" key={e.id}><span className="event-date-icon"><CalendarDays/></span><div className="task-main"><strong>{e.title}</strong><div className="task-meta"><span><Clock3 size={12}/>{e.when?dateText(new Date(e.when),{dateStyle:"medium",timeStyle:"short"}):"No time set"}</span><span>{e.detail}</span></div></div><span className="status-pill">Local event</span><button className="task-more" onClick={()=>setStore(s=>({...s,events:s.events.filter(x=>x.id!==e.id)}))} aria-label="Delete event"><Trash2 size={15}/></button></div>):<Empty icon={<CalendarDays/>} title="Your calendar is open" detail="Add an event to start organising your time."/>}<div className="integration-notice"><CalendarDays size={17}/><span>External calendar sync is not connected. Events created here stay in this browser.</span></div></section>}
+ {section==="Notes"&&<div className="notes-grid">{store.notes.length?store.notes.map(n=><article className="note-card" key={n.id}><div className="note-card-top"><span className="note-type"><FileText size={14}/> NOTE</span><button className="task-more" onClick={()=>setStore(s=>({...s,notes:s.notes.filter(x=>x.id!==n.id)}))} aria-label="Delete note"><Trash2 size={15}/></button></div><h3>{n.title}</h3><p>{n.body||"No additional details."}</p><span className="note-date">Updated {dateText(new Date(n.updatedAt),{day:"numeric",month:"short"})}</span></article>):<Empty icon={<FileText/>} title="A space for your thoughts" detail="Capture an idea, a useful detail or something you want to return to."/>}</div>}
+ {section==="Goals & Habits"&&<div className="goals-list">{store.goals.length?store.goals.map(g=><article className="goal-card" key={g.id}><div className="goal-head"><span className="goal-icon"><Target/></span><button className="task-more" onClick={()=>setStore(s=>({...s,goals:s.goals.filter(x=>x.id!==g.id)}))} aria-label="Delete goal"><Trash2 size={15}/></button></div><h3>{g.title}</h3><p>{g.detail||"A direction worth moving toward."}</p><div className="goal-progress"><span>Progress</span><strong>{g.progress}%</strong></div><div className="progress-track" role="progressbar" aria-label={g.title} aria-valuemin={0} aria-valuemax={100} aria-valuenow={g.progress}><i style={{width:g.progress+"%"}}/></div><div className="goal-controls"><button className="secondary-button" disabled={g.progress===0} onClick={()=>setStore(s=>({...s,goals:s.goals.map(x=>x.id===g.id?{...x,progress:Math.max(0,x.progress-10)}:x)}))}>− 10%</button><button className="secondary-button" disabled={g.progress===100} onClick={()=>setStore(s=>({...s,goals:s.goals.map(x=>x.id===g.id?{...x,progress:Math.min(100,x.progress+10)}:x)}))}>+ 10%</button></div></article>):<Empty icon={<Target/>} title="Give a goal a name" detail="Start with something meaningful. You can update progress as you go."/>}</div>}
+ {section==="AI Companion"&&<section className="panel-card feature-panel ai-feature"><div className="feature-robot"><MeloraCompanion/></div><div><span className="section-kicker">YOUR COMPANION</span><h2>Conversation is coming into focus.</h2><p>Chat, voice conversations, file understanding and memory-aware assistance will be available when the AI service is connected.</p><span className="status-pill">AI service not connected</span><div className="feature-actions"><button className="primary-button" disabled><Mic size={15}/> Start voice</button><button className="secondary-button" disabled><Paperclip size={15}/> Attach file</button></div></div></section>}
+ {section==="Automation"&&<><section className="automation-grid">{automationIdeas.map((name,i)=><article className="automation-template" key={name}><span className="template-icon">{i===0?<Sun/>:i===1?<Bell/>:i===2?<CalendarClock/>:<Moon/>}</span><span className="section-kicker">ROUTINE TEMPLATE</span><h3>{name}</h3><p>{["A short summary of your day and upcoming priorities.","A reminder workflow for important due dates.","A weekly review of your tasks and goals.","A calm end-of-day recap of what moved forward."][i]}</p><span className="status-pill">Requires connection</span><button className="secondary-button" disabled><Plus size={14}/> Set up when connected</button></article>)}</section><div className="integration-notice"><Zap size={17}/><span>Automation execution, scheduling and external actions are not connected. No routines are running.</span></div></>}
+ {section==="Call Centre"&&<section className="panel-card feature-panel"><div className="feature-icon gold"><Headphones/></div><div><span className="section-kicker">VOICE SERVICES</span><h2>Calls with consent and control.</h2><p>Configure permitted contacts, purpose, schedule, quiet hours and opt-out before any outbound calling is enabled.</p><span className="status-pill">Telephony provider not connected</span><div className="feature-actions"><button className="primary-button" disabled><Phone size={15}/> Make a call</button><button className="secondary-button" disabled>Call preferences</button></div></div></section>}
+ {section==="Integrations"&&<div className="integration-grid">{[{name:"Google Calendar",desc:"Sync events and availability",icon:<CalendarDays/>},{name:"Gmail",desc:"Email summaries and follow-ups",icon:<FileText/>},{name:"WhatsApp",desc:"Approved message workflows",icon:<MessageCircle/>},{name:"Cloud storage",desc:"Access files with permission",icon:<FolderOpen/>},{name:"Voice provider",desc:"Consent-based voice calls",icon:<Phone/>},{name:"Automation API",desc:"Connect external workflows",icon:<Zap/>}].map(x=><article className="integration-card" key={x.name}><span className="integration-icon">{x.icon}</span><div><h3>{x.name}</h3><p>{x.desc}</p></div><span className="status-pill">Not connected</span></article>)}</div>}
+ {section==="Memory"&&<section className="panel-card full-panel"><div className="memory-header"><span className="feature-icon"><Brain/></span><div><h2>Your memory, your choice.</h2><p>MELORA will only use persistent personal memory when a memory service and controls are configured.</p></div></div><div className="integration-notice"><ShieldCheck size={17}/><span>There are no saved personal memories in this local preview. Nothing is being inferred or stored as long-term memory.</span></div><button className="secondary-button" disabled>Memory controls unavailable</button></section>}
+ {section==="Analytics"&&<div className="analytics-grid"><article className="stat-card"><span>Tasks created</span><strong>{store.tasks.length}</strong><small>{store.tasks.length?Math.round(store.tasks.filter(t=>t.done).length/store.tasks.length*100):0}% completed</small></article><article className="stat-card"><span>Notes captured</span><strong>{store.notes.length}</strong><small>Saved in this browser</small></article><article className="stat-card"><span>Goals created</span><strong>{store.goals.length}</strong><small>{store.goals.filter(g=>g.progress===100).length} completed</small></article><article className="stat-card"><span>Reminders created</span><strong>{store.reminders.length}</strong><small>{store.reminders.filter(r=>!r.done).length} active</small></article><section className="panel-card full-panel"><h3>Activity overview</h3><p>These numbers are calculated from your locally saved workspace. There is not enough history yet for reliable trends or time analytics.</p><div className="integration-notice"><Activity size={17}/><span>Analytics will become more useful as you add real activity over time.</span></div></section></div>}
+ </div>;
 }
-
-function EmptyState({ icon, title, description, action, onAction }: { icon: "tasks" | "notes" | "goals"; title: string; description: string; action: string; onAction: () => void }) {
-  const Icon = icon === "tasks" ? ListTodo : icon === "notes" ? FileText : Target;
-  return <div className="empty-state"><span className="empty-icon"><Icon size={21} /></span><strong>{title}</strong><p>{description}</p><button className="text-button" onClick={onAction}>{action} <ArrowUpRight size={14} /></button></div>;
-}
-
-function WorkspaceView({ section, tasks, notes, goals, query, setQuery, onToggle, onRemove, onAdd, onDeleteNote, onDeleteGoal, onUpdateGoal }: {
-  section: Section; tasks: Task[]; notes: Note[]; goals: Goal[]; query: string; setQuery: (value: string) => void;
-  onToggle: (id: string) => void; onRemove: (id: string) => void; onAdd: (kind: "task" | "note" | "goal") => void;
-  onDeleteNote: (id: string) => void; onDeleteGoal: (id: string) => void; onUpdateGoal: (id: string, delta: number) => void;
-}) {
-  const copy = {
-    Tasks: ["Your tasks, your pace.", "Keep the important things moving. One step is enough to begin."],
-    Calendar: ["Your time, at a glance.", "A clear calendar will take shape when you connect an event source."],
-    Notes: ["Keep your thoughts close.", "A quiet place for ideas, details and things worth remembering."],
-    Goals: ["Make progress, gently.", "Choose a direction. You can decide the pace as you go."],
-    Overview: ["Welcome back.", "Your personal space."],
-  } as const;
-  return <div className="subpage"><div className="eyebrow"><span className="eyebrow-line" /> YOUR PERSONAL SPACE</div><div className="subpage-heading"><div><h1>{copy[section][0]}</h1><p>{copy[section][1]}</p></div>{section !== "Calendar" && <button className="primary-button" onClick={() => onAdd(section === "Tasks" ? "task" : section === "Notes" ? "note" : "goal")}><Plus size={16} /> Add {section === "Tasks" ? "task" : section === "Notes" ? "note" : "goal"}</button>}</div>
-    {section === "Tasks" && <section className="panel-card full-panel"><div className="list-search"><Search size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search tasks…" aria-label="Search tasks" /></div>{tasks.length ? tasks.map((task) => <TaskRow key={task.id} task={task} onToggle={onToggle} onRemove={onRemove} />) : <EmptyState icon="tasks" title={query ? "Nothing found." : "A clean slate."} description={query ? "Try another search term." : "Add a task when something needs your attention."} action="Add a task" onAction={() => onAdd("task")} />}</section>}
-    {section === "Calendar" && <section className="panel-card placeholder-panel"><div className="placeholder-icon"><CalendarDays size={23} /></div><span className="section-kicker">CALENDAR CONNECTION</span><h3>Your calendar is not connected.</h3><p>There are no sample events here. Once calendar integration is configured, your real events will appear in this space.</p><span className="coming-soon">INTEGRATION NOT CONFIGURED</span></section>}
-    {section === "Notes" && <section className="notes-grid">{notes.length ? notes.map((note) => <article className="note-card" key={note.id}><div className="note-card-top"><span className="note-type"><FileText size={14} /> NOTE</span><button className="task-more" onClick={() => onDeleteNote(note.id)} aria-label={`Delete note ${note.title}`}><X size={15} /></button></div><h3>{note.title}</h3><p>{note.body || "No additional details."}</p><span className="note-date">Updated {dateLabel(new Date(note.updatedAt), { day: "numeric", month: "short" })}</span></article>) : <section className="panel-card placeholder-panel"><div className="placeholder-icon"><FolderOpen size={23} /></div><h3>Nothing tucked away yet.</h3><p>Save a thought, a useful detail or an idea you want to return to.</p><button className="secondary-button" onClick={() => onAdd("note")}><Plus size={15} /> Write your first note</button></section>}</section>}
-    {section === "Goals" && <section className="goals-list">{goals.length ? goals.map((goal) => <article className="goal-card" key={goal.id}><div className="goal-head"><span className="goal-icon"><Target size={17} /></span><button className="task-more" onClick={() => onDeleteGoal(goal.id)} aria-label={`Delete goal ${goal.title}`}><X size={15} /></button></div><h3>{goal.title}</h3><p>{goal.detail || "A goal you can work toward at your own pace."}</p><div className="goal-progress"><span>Progress</span><strong>{goal.progress}%</strong></div><div className="progress-track" role="progressbar" aria-label={`Progress for ${goal.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={goal.progress}><i style={{ width: `${goal.progress}%` }} /></div><div className="goal-controls"><button className="secondary-button" onClick={() => onUpdateGoal(goal.id, -10)} disabled={goal.progress === 0} aria-label={`Reduce progress for ${goal.title}`}>− 10%</button><button className="secondary-button" onClick={() => onUpdateGoal(goal.id, 10)} disabled={goal.progress === 100} aria-label={`Increase progress for ${goal.title}`}>+ 10%</button></div></article>) : <section className="panel-card placeholder-panel"><div className="placeholder-icon"><Target size={23} /></div><h3>Big things begin small.</h3><p>Give something meaning a name. You can add milestones and progress tracking as the workspace grows.</p><button className="secondary-button" onClick={() => onAdd("goal")}><Plus size={15} /> Create your first goal</button></section>}</section>}
-  </div>;
-}
+function Empty({icon,title,detail}:{icon:React.ReactNode;title:string;detail:string}){return <div className="empty-state"><span className="empty-icon">{icon}</span><strong>{title}</strong><p>{detail}</p></div>}
