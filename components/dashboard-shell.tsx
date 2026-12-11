@@ -30,13 +30,13 @@ const valid=(v:unknown):v is Record<string,unknown>=>typeof v==="object"&&v!==nu
 function hydrate(raw:string|null):Store {
  if(!raw)return empty;
  try { const p=JSON.parse(raw) as Partial<Record<keyof Store,unknown>>;
- const tasks=Array.isArray(p.tasks)?p.tasks.filter((x):x is Task=>valid(x)&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.due==="string"&&typeof x.done==="boolean"&&["High","Medium","Low"].includes(String(x.priority))&&typeof x.category==="string"):[];
+ const tasks=Array.isArray(p.tasks)?p.tasks.filter((x):x is Task=>valid(x)&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.due==="string"&&typeof x.done==="boolean"&&["High","Medium","Low"].includes(String(x.priority))):[];
  const notes=Array.isArray(p.notes)?p.notes.filter((x):x is Note=>valid(x)&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.body==="string"&&typeof x.updatedAt==="string"):[];
  const goals=Array.isArray(p.goals)?p.goals.filter((x):x is Goal=>valid(x)&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.detail==="string"&&typeof x.progress==="number"&&x.progress>=0&&x.progress<=100):[];
  const reminders=Array.isArray(p.reminders)?p.reminders.filter((x):x is Reminder=>valid(x)&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.when==="string"&&typeof x.repeat==="string"&&typeof x.done==="boolean"):[];
  const events=Array.isArray(p.events)?p.events.filter((x):x is EventItem=>valid(x)&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.when==="string"&&typeof x.detail==="string"):[];
  const automations=Array.isArray(p.automations)?p.automations.filter((x):x is string=>typeof x==="string"):[];
- return {tasks,notes,goals,reminders,events,automations};
+ return {tasks:tasks.map(t=>({...t,category:typeof (t as Task).category==="string"?(t as Task).category:"Personal"})),notes,goals,reminders,events,automations};
  } catch{return empty;}
 }
 const id=()=>crypto.randomUUID();
@@ -51,7 +51,7 @@ export function DashboardShell(){
  const [assistantText,setAssistantText]=useState(""),[dark,setDark]=useState(false),[showNotifications,setShowNotifications]=useState(false);
  // Hydrate the browser-only workspace after the initial server-safe render.
  // eslint-disable-next-line react-hooks/set-state-in-effect
- useEffect(()=>{setStore(hydrate(window.localStorage.getItem(KEY)));setReady(true);},[]);
+ useEffect(()=>{setStore(hydrate(window.localStorage.getItem(KEY)??window.localStorage.getItem("melora.workspace.v1")));setReady(true);},[]);
  // eslint-disable-next-line react-hooks/set-state-in-effect
  useEffect(()=>{if(!ready)return;try{window.localStorage.setItem(KEY,JSON.stringify(store));}catch{setToast("This browser is out of storage space. Export or remove some items.");}},[store,ready]);
  useEffect(()=>{if(!toast)return;const t=window.setTimeout(()=>setToast(""),3200);return()=>window.clearTimeout(t);},[toast]);
