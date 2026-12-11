@@ -1,39 +1,43 @@
 export function MeloraCompanion() {
- return <svg className="melora-robot" viewBox="0 0 460 470" role="img" aria-label="MELORA's friendly pearl-white robot with a glossy dark face and neon-lime eyes">
- <defs>
-  <linearGradient id="bot-shell" x1="0" y1="0" x2=".9" y2="1"><stop stopColor="#FFFFFF"/><stop offset=".28" stopColor="#F7F8F1"/><stop offset=".62" stopColor="#DDE1D5"/><stop offset="1" stopColor="#AAB3A5"/></linearGradient>
-  <linearGradient id="bot-side" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFFFFF"/><stop offset=".55" stopColor="#D3D9CC"/><stop offset="1" stopColor="#929D8D"/></linearGradient>
-  <linearGradient id="bot-screen" x1="0" y1="0" x2=".3" y2="1"><stop stopColor="#29332B"/><stop offset=".45" stopColor="#0D140F"/><stop offset="1" stopColor="#020503"/></linearGradient>
-  <linearGradient id="bot-lime" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#F0FFB0"/><stop offset=".35" stopColor="#C8FF00"/><stop offset="1" stopColor="#8BB900"/></linearGradient>
-  <linearGradient id="bot-gold" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFF0A1"/><stop offset=".48" stopColor="#D4AF37"/><stop offset="1" stopColor="#9A7513"/></linearGradient>
-  <radialGradient id="bot-aura"><stop stopColor="#C8FF00" stopOpacity=".34"/><stop offset="1" stopColor="#C8FF00" stopOpacity="0"/></radialGradient>
-  <filter id="bot-shadow" x="-35%" y="-35%" width="170%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="13"/><feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <filter id="bot-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- </defs>
- <ellipse cx="228" cy="438" rx="150" ry="20" fill="#879C28" opacity=".16"/><ellipse cx="228" cy="426" rx="158" ry="38" fill="url(#bot-aura)"/>
- <g filter="url(#bot-shadow)">
-  <path d="M144 270c-39-5-64 15-68 45-3 21 11 35 29 32 17-3 28-21 39-38l22-16M311 270c39-5 64 15 68 45 3 21-11 35-29 32-17-3-28-21-39-38l-22-16" fill="url(#bot-side)" stroke="#AEB8A9" strokeWidth="3"/>
-  <path d="M174 344c-9 14-16 34-16 53v27c0 12 9 21 21 21h31c13 0 22-9 22-21v-44c0-18-10-32-25-39z" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="4"/>
-  <path d="M238 380c0-18 10-32 25-39l33 3c9 14 16 34 16 53v27c0 12-9 21-21 21h-31c-13 0-22-9-22-21z" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="4"/>
-  <path d="M177 424h47l-3 20c-2 11-10 18-22 18h-28c-12 0-20-8-18-20zM252 424h47l24 18c2 12-6 20-18 20h-28c-12 0-20-7-22-18z" fill="url(#bot-side)" stroke="#AAB4A6" strokeWidth="4"/>
-  <path d="M166 451h56l-4 9c-3 7-10 10-19 10h-30c-10 0-16-6-16-14zM252 451h69c0 8-6 14-16 14h-30c-9 0-16-3-19-10z" fill="url(#bot-gold)" stroke="#9A7513" strokeWidth="2"/>
-  <path d="M184 396v18M276 396v18" stroke="#C8FF00" strokeWidth="8" strokeLinecap="round" filter="url(#bot-glow)"/>
-  <path d="M155 262c-16 25-21 55-13 83 5 17 20 26 39 26h94c19 0 34-9 39-26 8-28 3-58-13-83z" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="3"/>
-  <path d="M169 280c24-16 99-17 126 0" fill="none" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" opacity=".82"/>
-  <path d="M184 320c0-13 11-23 24-23h40c13 0 24 10 24 23v24h-88z" fill="#202A21" stroke="#C7CEC0" strokeWidth="4"/><path d="M207 329h42" stroke="url(#bot-lime)" strokeWidth="5" strokeLinecap="round"/><path d="M214 340h28" stroke="#D4AF37" strokeWidth="3" strokeLinecap="round"/>
-  <path d="M133 278c-27 5-48-7-55-28-7-21 4-39 20-39 17 0 25 18 34 34l20 19" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="4"/>
-  <path d="M95 220c-17-3-28-14-25-25 3-10 15-12 24-3-3-15 5-23 15-18 8 4 8 17 4 26 14-8 24-2 21 8-2 9-13 15-25 16" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="3.5" strokeLinejoin="round"/>
-  <path d="M319 277c25 4 40 20 38 39-2 15-15 22-27 14-10-7-16-21-20-37" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="4"/>
-  <path d="M229 75V51" stroke="#AAB4A6" strokeWidth="10" strokeLinecap="round"/><circle cx="229" cy="43" r="17" fill="url(#bot-gold)" stroke="#B58D1C" strokeWidth="3"/><circle cx="229" cy="43" r="7" fill="#C8FF00"/>
-  <path d="M229 68c-76 0-125 46-125 121v38c0 65 50 105 125 105s125-40 125-105v-38c0-75-49-121-125-121z" fill="url(#bot-shell)" stroke="#AAB4A6" strokeWidth="4"/>
-  <path d="M122 183c0-60 41-94 107-94s107 34 107 94v39c0 54-42 86-107 86s-107-32-107-86z" fill="url(#bot-screen)" stroke="#CBD2C4" strokeWidth="5"/>
-  <path d="M143 147c21-27 48-39 86-41" fill="none" stroke="#FFFFFF" strokeWidth="8" strokeLinecap="round" opacity=".75"/><path d="M322 146c-11-18-25-29-43-35" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".28"/>
-  <path d="M158 202c10-22 28-31 49-28M251 174c21-3 39 6 50 28" fill="none" stroke="#61732B" strokeWidth="15" strokeLinecap="round" opacity=".3"/>
-  <path d="M158 202c10-22 28-31 49-28M251 174c21-3 39 6 50 28" fill="none" stroke="url(#bot-lime)" strokeWidth="12" strokeLinecap="round" filter="url(#bot-glow)"/>
-  <path d="M199 246c17 15 43 15 60 0" fill="none" stroke="url(#bot-gold)" strokeWidth="5" strokeLinecap="round"/>
-  <rect x="91" y="185" width="35" height="57" rx="17" fill="url(#bot-side)" stroke="#AAB4A6" strokeWidth="3"/><circle cx="108.5" cy="213" r="11" fill="#1B241B" stroke="url(#bot-gold)" strokeWidth="4"/>
-  <rect x="332" y="185" width="35" height="57" rx="17" fill="url(#bot-side)" stroke="#AAB4A6" strokeWidth="3"/><circle cx="349.5" cy="213" r="11" fill="#1B241B" stroke="#C8FF00" strokeWidth="3"/><path d="M343 218l6-11 6 11" fill="none" stroke="#C8FF00" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
- </g>
- <g fill="#C8FF00"><path d="M377 91l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><circle cx="62" cy="135" r="4"/><circle cx="394" cy="286" r="5"/></g><path d="M67 303l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#D4AF37"/>
- </svg>;
+  return (
+    <svg className="melora-robot" viewBox="0 0 520 500" role="img" aria-label="MELORA pearl-white companion robot with polished metallic details and a glossy face">
+      <defs>
+        <linearGradient id="m-shell" x1="0" y1="0" x2=".9" y2="1"><stop stopColor="#fff"/><stop offset=".22" stopColor="#fffef9"/><stop offset=".52" stopColor="#e8e9e2"/><stop offset=".78" stopColor="#c4c9c0"/><stop offset="1" stopColor="#8e988d"/></linearGradient>
+        <linearGradient id="m-shell-hi" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff"/><stop offset=".42" stopColor="#f7f7ef"/><stop offset=".7" stopColor="#d5d9cf"/><stop offset="1" stopColor="#aab2a6"/></linearGradient>
+        <linearGradient id="m-metal" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff2b5"/><stop offset=".24" stopColor="#d4af37"/><stop offset=".52" stopColor="#fff0a1"/><stop offset=".8" stopColor="#a77d13"/><stop offset="1" stopColor="#f3d56a"/></linearGradient>
+        <linearGradient id="m-screen" x1=".2" y1="0" x2=".8" y2="1"><stop stopColor="#354139"/><stop offset=".28" stopColor="#101713"/><stop offset=".72" stopColor="#030605"/><stop offset="1" stopColor="#182019"/></linearGradient>
+        <linearGradient id="m-lime" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#efffa5"/><stop offset=".4" stopColor="#c8ff00"/><stop offset="1" stopColor="#8db600"/></linearGradient>
+        <radialGradient id="m-glow"><stop stopColor="#c8ff00" stopOpacity=".36"/><stop offset="1" stopColor="#c8ff00" stopOpacity="0"/></radialGradient>
+        <filter id="m-shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="13"/><feOffset dy="13"/><feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="m-eye" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <ellipse cx="260" cy="457" rx="177" ry="24" fill="#8b9b31" opacity=".13"/>
+      <ellipse cx="260" cy="448" rx="182" ry="48" fill="url(#m-glow)"/>
+      <g filter="url(#m-shadow)">
+        <path d="M177 316c-47-16-79 5-82 43-2 25 15 42 38 35 20-6 33-27 48-48l18-17M342 316c47-16 79 5 82 43 2 25-15 42-38 35-20-6-33-27-48-48l-18-17" fill="url(#m-shell)" stroke="#aab3a8" strokeWidth="4"/>
+        <path d="M187 365c-17 16-27 42-27 69v24c0 13 10 23 23 23h37c14 0 24-10 24-23v-56c0-22-13-38-33-43zM273 402v56c0 13 10 23 24 23h37c13 0 23-10 23-23v-24c0-27-10-53-27-69l-24-6c-20 5-33 21-33 43z" fill="url(#m-shell-hi)" stroke="#aab3a8" strokeWidth="4"/>
+        <path d="M180 454h58l-5 19c-2 7-9 11-18 11h-29c-10 0-16-6-16-15zM282 454h58l10 15c0 9-6 15-16 15h-29c-9 0-16-4-18-11z" fill="url(#m-metal)" stroke="#9e7b1d" strokeWidth="2"/>
+        <path d="M202 412v22M318 412v22" stroke="url(#m-lime)" strokeWidth="9" strokeLinecap="round" filter="url(#m-eye)"/>
+        <path d="M174 293c-15 26-18 60-8 91 6 19 22 29 43 29h102c21 0 37-10 43-29 10-31 7-65-8-91z" fill="url(#m-shell)" stroke="#aab3a8" strokeWidth="4"/>
+        <path d="M188 308c37-19 108-20 145 0" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" opacity=".8"/>
+        <path d="M206 349c0-13 11-24 24-24h58c13 0 24 11 24 24v29H206z" fill="#18221a" stroke="#c4cabe" strokeWidth="4"/>
+        <path d="M228 355h61" stroke="url(#m-lime)" strokeWidth="7" strokeLinecap="round"/><path d="M238 369h41" stroke="url(#m-metal)" strokeWidth="3" strokeLinecap="round"/>
+        <path d="M158 309c-27 7-47-8-52-29-5-19 7-34 22-31 13 2 20 17 28 31l20 16" fill="url(#m-shell-hi)" stroke="#aab3a8" strokeWidth="4"/>
+        <path d="M127 267c-14-5-21-17-15-26 6-8 16-7 22 2-1-13 7-20 16-15 7 4 6 15 1 24 12-5 20 2 15 11-5 9-19 13-31 8" fill="url(#m-shell)" stroke="#aab3a8" strokeWidth="3.5" strokeLinejoin="round"/>
+        <path d="M363 306c24 4 42 19 40 38-2 15-16 22-28 13-9-7-15-20-19-34" fill="url(#m-shell-hi)" stroke="#aab3a8" strokeWidth="4"/>
+        <path d="M260 82V58" stroke="#aeb6aa" strokeWidth="11" strokeLinecap="round"/><circle cx="260" cy="49" r="19" fill="url(#m-metal)" stroke="#a77e18" strokeWidth="3"/><circle cx="260" cy="49" r="8" fill="#c8ff00"/>
+        <path d="M260 75c-83 0-137 50-137 133v42c0 72 55 116 137 116s137-44 137-116v-42c0-83-54-133-137-133z" fill="url(#m-shell-hi)" stroke="#aab3a8" strokeWidth="5"/>
+        <path d="M143 194c0-66 45-103 117-103s117 37 117 103v43c0 59-46 95-117 95s-117-36-117-95z" fill="url(#m-screen)" stroke="#dce0d5" strokeWidth="6"/>
+        <path d="M164 155c25-32 55-46 96-47" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" opacity=".78"/><path d="M359 154c-13-20-29-33-49-40" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".3"/>
+        <path d="M179 218c12-26 31-36 55-32M286 186c24-4 43 6 55 32" fill="none" stroke="#60752c" strokeWidth="18" strokeLinecap="round" opacity=".35"/>
+        <path d="M179 218c12-26 31-36 55-32M286 186c24-4 43 6 55 32" fill="none" stroke="url(#m-lime)" strokeWidth="14" strokeLinecap="round" filter="url(#m-eye)"/>
+        <path d="M224 270c21 18 51 18 72 0" fill="none" stroke="url(#m-metal)" strokeWidth="6" strokeLinecap="round"/>
+        <rect x="106" y="204" width="39" height="65" rx="19" fill="url(#m-metal)" stroke="#aab3a8" strokeWidth="3"/><rect x="112" y="210" width="27" height="53" rx="13" fill="url(#m-shell)"/><circle cx="125.5" cy="236" r="10" fill="#1a241b" stroke="#d4af37" strokeWidth="4"/>
+        <rect x="375" y="204" width="39" height="65" rx="19" fill="url(#m-metal)" stroke="#aab3a8" strokeWidth="3"/><rect x="381" y="210" width="27" height="53" rx="13" fill="url(#m-shell)"/><circle cx="394.5" cy="236" r="10" fill="#1a241b" stroke="#c8ff00" strokeWidth="3"/><path d="m389 241 5.5-10 5.5 10" fill="none" stroke="#c8ff00" strokeWidth="2.5" strokeLinecap="round"/>
+        <path d="M204 116c18-12 37-18 56-18" fill="none" stroke="#fff" strokeWidth="3" opacity=".35"/>
+      </g>
+      <g fill="#c8ff00"><path d="m431 109 7 16 16 7-16 7-7 16-7-16-16-7 16-7z"/><circle cx="78" cy="164" r="4"/><circle cx="448" cy="323" r="5"/></g>
+      <path d="m78 352 5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#d4af37"/>
+    </svg>
+  );
 }
