@@ -1,23 +1,5 @@
-import { Sparkles } from "lucide-react";
-
-type BrandMarkProps = {
-  compact?: boolean;
-};
-
-export function BrandMark({ compact = false }: BrandMarkProps) {
-  return (
-    <div className="brand-lockup" aria-label="MELORA">
-      <span className="brand-symbol" aria-hidden="true">
-        <span className="brand-orbit brand-orbit-one" />
-        <span className="brand-orbit brand-orbit-two" />
-        <Sparkles size={17} strokeWidth={1.8} />
-      </span>
-      {!compact && (
-        <span className="brand-word">
-          melora<span className="brand-period">.</span>
-          <small>YOUR DAY, THOUGHTFULLY HANDLED</small>
-        </span>
-      )}
-    </div>
-  );
+import type { ReactNode } from "react";
+type BrandMarkProps={compact?:boolean};
+export function BrandMark({compact=false}:{compact?:boolean}):ReactNode{
+ return <div className="brand-lockup" aria-label="MELORA"><span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 40 30" width="27" height="22"><path d="M3 25 11 5h7l5 12 6-12h8l-9 20h-8l-5-11-5 11z" fill="currentColor" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.2"/></svg></span>{!compact&&<span className="brand-word">MELORA<span className="brand-period">.</span><small>Your AI Life Companion</small></span>}</div>;
 }
