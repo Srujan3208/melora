@@ -118,7 +118,7 @@ function HomeView({store,completed,goalProgress,setSection,open,toggleTask,assis
  </>;
 }
 
-function SectionView({section,store,filtered,query,setQuery,open,toggleTask,removeTask,setStore}:{section:Section;store:Store;filtered:Task[];query:string;setQuery:(v:string)=>void;open:(k:NonNullable<"task"|"note"|"goal"|"reminder"|"event"|null>)=>void;toggleTask:(id:string)=>void;removeTask:(id:string)=>void;setStore:Dispatch<SetStateAction<Store>>}){
+function SectionView({section,store,filtered,query,setQuery,open,toggleTask,removeTask,setStore}:{section:Section;store:Store;filtered:Task[];query:string;setQuery:(v:string)=>void;open:(k:NonNullable<"task"|"note"|"goal"|"habit"|"reminder"|"event"|null>)=>void;toggleTask:(id:string)=>void;removeTask:(id:string)=>void;setStore:Dispatch<SetStateAction<Store>>}){
  const configs:Record<Section,{title:string;description:string;action?:string;kind?:"task"|"note"|"goal"|"habit"|"reminder"|"event"}>={
  "AI Companion":{title:"Your AI companion",description:"A thoughtful space for conversation, voice and help with everyday planning."},
  Tasks:{title:"Your tasks",description:"Keep the important things moving, one clear next step at a time.",action:"Add task",kind:"task"},
