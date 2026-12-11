@@ -45,11 +45,13 @@ const todayInput=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezo
 const automationIdeas=["Daily morning briefing","Assignment deadline reminder","Weekly planning review","Evening task recap"];
 export function DashboardShell(){
  const [section,setSection]=useState<Section>("Home"),[store,setStore]=useState<Store>(empty),[ready,setReady]=useState(false);
- const [mobileNav,setMobileNav]=useState(false),[query,setQuery]=useState(""),[toast,setToast]=useState(""),[searchOpen,setSearchOpen]=useState(false);\n const searchRef=useRef<HTMLInputElement>(null);
+ const [mobileNav,setMobileNav]=useState(false),[query,setQuery]=useState(""),[toast,setToast]=useState(""),[searchOpen,setSearchOpen]=useState(false);
+ const searchRef=useRef<HTMLInputElement>(null);
  const [modal,setModal]=useState<"task"|"note"|"goal"|"reminder"|"event"|null>(null);
  const [title,setTitle]=useState(""),[detail,setDetail]=useState(""),[when,setWhen]=useState(todayInput()),[priority,setPriority]=useState<Task["priority"]>("Medium");
  const [assistantText,setAssistantText]=useState(""),[dark,setDark]=useState(false),[showNotifications,setShowNotifications]=useState(false);
- useEffect(()=>{const handler=(event:KeyboardEvent)=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();searchRef.current?.focus();setSearchOpen(true);}if(event.key==="Escape")setSearchOpen(false);};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler);},[]);\n // Hydrate the browser-only workspace after the initial server-safe render.
+ useEffect(()=>{const handler=(event:KeyboardEvent)=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();searchRef.current?.focus();setSearchOpen(true);}if(event.key==="Escape")setSearchOpen(false);};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler);},[]);
+ // Hydrate the browser-only workspace after the initial server-safe render.
  // eslint-disable-next-line react-hooks/set-state-in-effect
  useEffect(()=>{setStore(hydrate(window.localStorage.getItem(KEY)??window.localStorage.getItem("melora.workspace.v1")));setReady(true);},[]);
  // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -57,7 +59,9 @@ export function DashboardShell(){
  useEffect(()=>{if(!toast)return;const t=window.setTimeout(()=>setToast(""),3200);return()=>window.clearTimeout(t);},[toast]);
  const active=store.tasks.filter(x=>!x.done),completed=store.tasks.length-active.length;
  const totalGoal=store.goals.length?Math.round(store.goals.reduce((n,g)=>n+g.progress,0)/store.goals.length):0;
- const filtered=useMemo(()=>store.tasks.filter(x=>x.title.toLowerCase().includes(query.toLowerCase())),[store.tasks,query]);\n const searchTerm=query.trim().toLowerCase();\n const searchResults=searchTerm?[...store.tasks.filter(x=>x.title.toLowerCase().includes(searchTerm)).map(x=>({title:x.title,detail:"Task",target:"Tasks" as Section})),...store.notes.filter(x=>x.title.toLowerCase().includes(searchTerm)).map(x=>({title:x.title,detail:"Note",target:"Notes" as Section})),...store.goals.filter(x=>x.title.toLowerCase().includes(searchTerm)).map(x=>({title:x.title,detail:"Goal",target:"Goals & Habits" as Section})),...store.reminders.filter(x=>x.title.toLowerCase().includes(searchTerm)).map(x=>({title:x.title,detail:"Reminder",target:"Reminders" as Section})),...store.events.filter(x=>x.title.toLowerCase().includes(searchTerm)).map(x=>({title:x.title,detail:"Calendar event",target:"Calendar" as Section}))].slice(0,7):[];
+ const filtered=useMemo(()=>store.tasks.filter(x=>x.title.toLowerCase().includes(query.toLowerCase())),[store.tasks,query]);
+ const searchTerm=query.trim().toLowerCase();
+ const searchResults=searchTerm?[...store.tasks.filter(x=>x.title.toLowerCase().includes(searchTerm)).map(x=>({title:x.title,detail:"Task",target:"Tasks" as Section})),...store.notes.filter(x=>x.title.toLowerCase().includes(searchTerm)).map(x=>({title:x.title,detail:"Note",target:"Notes" as Section})),...store.goals.filter(x=>x.title.toLowerCase().includes(searchTerm)).map(x=>({title:x.title,detail:"Goal",target:"Goals & Habits" as Section})),...store.reminders.filter(x=>x.title.toLowerCase().includes(searchTerm)).map(x=>({title:x.title,detail:"Reminder",target:"Reminders" as Section})),...store.events.filter(x=>x.title.toLowerCase().includes(searchTerm)).map(x=>({title:x.title,detail:"Calendar event",target:"Calendar" as Section}))].slice(0,7):[];
  const currentDate=new Date();
  function open(kind:NonNullable<typeof modal>){setTitle("");setDetail("");setWhen(todayInput());setPriority("Medium");setModal(kind);}
  function save(e:FormEvent){e.preventDefault();const t=title.trim();if(!t)return;const uid=id();
