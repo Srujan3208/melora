@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, CalendarDays, Check,
   CheckCheck, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3,
@@ -55,7 +55,7 @@ export function DashboardShell() {
     setTasks((current) => current.map((task) => task.id === id ? { ...task, done: !task.done } : task));
   }
 
-  function addTask(event: React.FormEvent<HTMLFormElement>) {
+  function addTask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const title = newTask.trim();
     if (!title) return;
@@ -66,7 +66,7 @@ export function DashboardShell() {
     window.setTimeout(() => setToast(""), 2600);
   }
 
-  function sendToAssistant(event: React.FormEvent<HTMLFormElement>) {
+  function sendToAssistant(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const value = assistantText.trim();
     if (!value) return;
