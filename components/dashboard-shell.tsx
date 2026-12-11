@@ -49,6 +49,8 @@ export function DashboardShell() {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<Store>;
+        // Hydrate browser-only data after mount; the server snapshot remains intentionally empty.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setStore({
           tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
           notes: Array.isArray(parsed.notes) ? parsed.notes : [],
@@ -67,6 +69,7 @@ export function DashboardShell() {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
     } catch {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setToast("Browser storage is full. Export or remove some items to keep saving.");
     }
   }, [store, hydrated]);
