@@ -99,7 +99,7 @@ export function Melora3DCompanion() {
     };
     const observer = new ResizeObserver(resize); observer.observe(root); resize();
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let frame = 0; let pointerX = 0; let pointerY = 0; let targetX = 0; let targetY = 0;
+    let frame = 0; let targetX = 0; let targetY = 0;
     const onPointer = (event:PointerEvent) => { const rect=root.getBoundingClientRect(); targetY=((event.clientX-rect.left)/rect.width-.5)*0.22; targetX=((event.clientY-rect.top)/rect.height-.5)*-0.14; };
     root.addEventListener("pointermove",onPointer);
     const clock = new THREE.Clock();
